@@ -1,5 +1,22 @@
 // All site content — edit text here. Images live in public/images/cv (WebP, sized to 2x their display box).
 
+export const profile = {
+  id: "ramiro",
+  name: "Ramiro Santamaria",
+  jobTitle: "App Developer",
+  jobTitle_es: "Desarrollador de Apps",
+  jobTitle2: "and AI agent orchestrator",
+  jobTitle2_es: "y orquestador de agentes IA",
+  city: "Alcalá de Henares",
+  country: "Madrid, Spain",
+  country_es: "Madrid, España",
+  map: {
+    lat: 40.4817,
+    lng: -3.3663,
+    url: "https://www.google.com/maps/place/Alcal%C3%A1+de+Henares,+Madrid/@40.4817,-3.3763,13z",
+  },
+};
+
 export const introPic = {
   nombre: "introPic",
   urlPic: "/images/cv/hero-climbing.webp",

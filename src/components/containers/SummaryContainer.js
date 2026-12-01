@@ -6,7 +6,7 @@ import { localize } from "../../utils/localize";
 import "../../css"; // eslint-disable-line no-unused-vars
 
 function SummaryContainer() {
-  const { copyList } = useCopy();
+  const { copyList, profile } = useCopy();
   const { screenSize, lang, movetoSection, setImgLoaded } = useUI();
   const t = ui[lang];
 
@@ -26,6 +26,9 @@ function SummaryContainer() {
   const urlPic = picCopy.bio ? picCopy.urlPic : "";
   const bio = localize(picCopy, "bio", lang);
   const tablet = screenSize === "tablet" || screenSize === "mobile";
+  const photoClass = profile.portraitOrientation === "portrait" ? "summary__photo summary__photo--portrait" : "summary__photo";
+  const photoW = picCopy.width || 1500;
+  const photoH = picCopy.height || 1000;
 
   return (
     <div>
@@ -42,7 +45,7 @@ function SummaryContainer() {
                 </div>
               </div>
               <div>
-                <img className="summary__photo" src={urlPic} alt="" width="1500" height="1000" decoding="async" onLoad={handleImageLoaded} onError={handleImageErrored} />
+                <img className={photoClass} src={urlPic} alt={profile.name} width={photoW} height={photoH} decoding="async" onLoad={handleImageLoaded} onError={handleImageErrored} />
               </div>
             </div>
           </div>
@@ -53,7 +56,7 @@ function SummaryContainer() {
               <h2 className="head__line">{t.aboutMeMobile}</h2>
               <h2 className="contact__button" onClick={handleClick}>{t.contactInfo}</h2>
               <div className="summary__photo__container">
-                <img className="summary__photo" src={urlPic} alt="" width="1500" height="1000" decoding="async" onLoad={handleImageLoaded} onError={handleImageErrored} />
+                <img className={photoClass} src={urlPic} alt={profile.name} width={photoW} height={photoH} decoding="async" onLoad={handleImageLoaded} onError={handleImageErrored} />
               </div>
             </div>
             <div className="summary__copy">

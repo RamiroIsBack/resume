@@ -7,7 +7,8 @@ import "../../css"; // eslint-disable-line no-unused-vars
 const ACTIVE = { borderBottom: "2px solid rgb(81, 192, 242)" };
 
 function SideBarContainer() {
-  const { copyList } = useCopy();
+  const { copyList, worksList, aiProjectsList, talksList } = useCopy();
+  const hasWork = worksList.length + aiProjectsList.length + talksList.length > 0;
   const { screenSize, sectionSelected, scrollIndicator, colapsed, lang, movetoSection, toggleMenu } = useUI();
   const t = ui[lang];
 
@@ -36,7 +37,7 @@ function SideBarContainer() {
       {!mobile && (
         <div>
           <h4 className="sidebar__section__link"  id="summary"  style={styleSummary}  onClick={handleSectionSelection}>{t.navProfile}</h4>
-          <h4 className="sidebar__section__link"  id="work"     style={styleWork}     onClick={handleSectionSelection}>{t.navWork}</h4>
+          {hasWork && <h4 className="sidebar__section__link"  id="work"     style={styleWork}     onClick={handleSectionSelection}>{t.navWork}</h4>}
           <h4 className="sidebar__section__link"  id="services" style={styleServices} onClick={handleSectionSelection}>{t.navSkills}</h4>
           <h4 className="sidebar__section__link"  id="timeLine" style={styleTimeLine} onClick={handleSectionSelection}>{t.navTimeline}</h4>
           <h4 className="sidebar__section__link"  id="footer"                         onClick={handleSectionSelection}>{t.navContact}</h4>
@@ -50,7 +51,7 @@ function SideBarContainer() {
                 <img className="sidebar__menu__arrow__colapse" src={sideBarCopy.urlArrowClose} alt="colapse" width="20" height="30" onClick={() => toggleMenu(!colapsed)} />
               </div>
               <h4 className="sidebar__section__link"  id="summary"  style={styleSummary}  onClick={handleSectionSelection}>{t.navProfileMobile}</h4>
-              <h4 className="sidebar__section__link"  id="work"     style={styleWork}     onClick={handleSectionSelection}>{t.navWorkMobile}</h4>
+              {hasWork && <h4 className="sidebar__section__link"  id="work"     style={styleWork}     onClick={handleSectionSelection}>{t.navWorkMobile}</h4>}
               <h4 className="sidebar__section__link"  id="services" style={styleServices} onClick={handleSectionSelection}>{t.navSkillsMobile}</h4>
               <h4 className="sidebar__section__link"  id="timeLine" style={styleTimeLine} onClick={handleSectionSelection}>{t.navTimelineMobile}</h4>
               <h4 className="sidebar__section__link"  id="footer"                         onClick={handleSectionSelection}>{t.navContact}</h4>

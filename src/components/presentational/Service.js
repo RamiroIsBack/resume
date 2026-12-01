@@ -37,9 +37,9 @@ function Service({ serviceInfo, sectionSelected, openModal, lang }) {
           {serviceInfo.tools.map((tool, i) => (
             <div className="tool__card" key={i}>
               <span className="tool__icon">{tool.icon}</span>
-              <div className="tool__name">{tool.name}</div>
-              <span className="tool__cat">{lang === "es" ? (tool.category_es || tool.category) : tool.category}</span>
-              <p className="tool__desc">{lang === "es" ? tool.desc_es : tool.desc}</p>
+              <div className="tool__name">{localize(tool, "name", lang)}</div>
+              <span className="tool__cat">{localize(tool, "category", lang)}</span>
+              {localize(tool, "desc", lang) && <p className="tool__desc">{localize(tool, "desc", lang)}</p>}
             </div>
           ))}
         </div>

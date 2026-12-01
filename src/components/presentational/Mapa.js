@@ -2,8 +2,9 @@ import React from 'react';
 import { withGoogleMap, GoogleMap, Marker, InfoWindow } from 'react-google-maps';
 import { useUI } from '../../context/UIContext';
 import { ui } from '../../i18n/ui';
+import { useCopy } from '../../utils/useCopy';
+import { localize } from '../../utils/localize';
 
-const MAPS_URL = 'https://www.google.com/maps/place/Alcal%C3%A1+de+Henares,+Madrid/@40.4817,-3.3763,13z';
 const MAP_STYLES = [
   { featureType: 'landscape.natural', elementType: 'geometry.fill', stylers: [{ visibility: 'on' }, { color: '#e0efef' }] },
   { featureType: 'poi', elementType: 'geometry.fill', stylers: [{ visibility: 'on' }, { hue: '#1900ff' }, { color: '#c0e8e8' }] },
@@ -16,6 +17,8 @@ const MAP_STYLES = [
 function Mapa({ mapInfo }) {
   const { lang } = useUI();
   const t = ui[lang];
+  const { profile } = useCopy();
+  const { lat, lng, url: MAPS_URL } = profile.map;
   const foto = mapInfo ? mapInfo.urlPic : '';
 
   function handleClick(url) {
@@ -26,10 +29,10 @@ function Mapa({ mapInfo }) {
     <GoogleMap
       defaultOptions={{ styles: MAP_STYLES }}
       defaultZoom={9}
-      defaultCenter={{ lat: 40.4817, lng: -3.3663 }}
+      defaultCenter={{ lat, lng }}
     >
       <Marker
-        position={{ lat: 40.4817, lng: -3.3663 }}
+        position={{ lat, lng }}
         onClick={() => handleClick(MAPS_URL)}
       >
         <InfoWindow>
@@ -48,8 +51,8 @@ function Mapa({ mapInfo }) {
             />
             <div className='infoWindow__bio' style={{ padding: 0 }}>
               <h6 style={{ marginTop: 2, marginBottom: 2 }}>{t.iAmIn}</h6>
-              <h5 style={{ marginTop: 2, marginBottom: 0 }}>{t.city}</h5>
-              <h6 style={{ marginTop: 2, marginBottom: 2 }}>{t.country}</h6>
+              <h5 style={{ marginTop: 2, marginBottom: 0 }}>{profile.city}</h5>
+              <h6 style={{ marginTop: 2, marginBottom: 2 }}>{localize(profile, 'country', lang)}</h6>
             </div>
           </div>
         </InfoWindow>

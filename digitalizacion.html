@@ -45,7 +45,22 @@
     "@type": "Person",
     "name": "Ramiro Santamaría Álvarez",
     "url": "https://cauce-ia.es/equipo"
-  }
+  },
+  "member": [
+    {
+      "@type": "Person",
+      "name": "Ramiro Santamaría Álvarez",
+      "jobTitle": "IA, automatización y gobierno del dato",
+      "url": "https://cauce-ia.es/equipo"
+    },
+    {
+      "@type": "Person",
+      "name": "Caye Ruiz",
+      "jobTitle": "Software e ingeniería con IA · Android",
+      "url": "https://cauce-ia.es/equipo/caye",
+      "sameAs": ["https://bitdesal.com/", "https://www.linkedin.com/in/cayeruiz"]
+    }
+  ]
 }
 </script>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -206,13 +221,20 @@
   .bono-row .p{font-weight:600;}
   .rate-note{margin-top:auto;padding-top:18px;font-size:13px;color:var(--on-brand-muted);}
 
-  /* QUIÉN ESTÁ DETRÁS */
+  /* EL EQUIPO */
   .who-section{background:var(--surface-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-  .who{display:grid;grid-template-columns:180px 1fr;gap:36px;align-items:center;max-width:820px;margin:0 auto;}
-  .who img{width:180px;height:180px;border-radius:var(--r-lg);object-fit:cover;object-position:64% 32%;border:1px solid var(--border);}
-  .who .kicker{text-transform:uppercase;font-size:12.5px;font-weight:600;letter-spacing:1.2px;color:var(--brand);margin-bottom:8px;}
-  .who h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 12px;font-weight:600;letter-spacing:-0.3px;}
-  .who p{color:var(--ink-muted);font-size:16px;margin:0 0 18px;}
+  .who-head{max-width:640px;margin:0 auto 32px;text-align:center;}
+  .who-head .kicker{text-transform:uppercase;font-size:12.5px;font-weight:600;letter-spacing:1.2px;color:var(--brand);margin-bottom:8px;}
+  .who-head h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 12px;font-weight:600;letter-spacing:-0.3px;}
+  .who-head p{color:var(--ink-muted);font-size:16px;margin:0;}
+  .who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:900px;margin:0 auto;}
+  .who-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;}
+  .who-card img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:1px solid var(--border);margin-bottom:16px;}
+  .who-card img.ramiro{object-position:64% 32%;}
+  .who-card h3{font-size:20px;margin:0 0 4px;font-weight:600;}
+  .who-card .role{color:var(--brand);font-weight:600;font-size:14.5px;margin:0 0 12px;}
+  .who-card p{color:var(--ink-muted);font-size:15.5px;margin:0 0 20px;}
+  .who-card .btn{margin-top:auto;}
 
   /* CTA FINAL */
   .cta{
@@ -235,8 +257,7 @@
     .principles{grid-template-columns:1fr;}
     .agents-cta{padding:22px 20px;}
     .cta{padding:40px 22px;}
-    .who{grid-template-columns:1fr;text-align:center;gap:20px;}
-    .who img{margin:0 auto;width:140px;height:140px;}
+    .who-grid{grid-template-columns:1fr;}
     table{font-size:13px;}
     thead th,tbody td,tfoot td{padding-left:10px;padding-right:10px;}
     td.num s.old{display:block;}
@@ -489,14 +510,26 @@
 
 <section class="who-section" id="quien">
   <div class="wrap">
-    <div class="who">
-      <img src="/images/ramiro.jpg" alt="Ramiro Santamaría" width="180" height="180" loading="lazy">
-      <div>
-        <div class="kicker" data-i18n="who.kicker">Quién está detrás</div>
-        <h2 data-i18n="who.h2">Ramiro Santamaría</h2>
-        <p data-i18n="who.p">Desarrollador full-stack y responsable de IT y seguridad en un grupo multinacional. Llevo años construyendo aplicaciones, integraciones con ERP y, ahora, agentes de IA que trabajan con las personas, no en su lugar. En cada proyecto hablas conmigo directamente.</p>
-        <a class="btn btn-outline" href="/equipo" data-i18n="who.btn">Conoce al equipo →</a>
-      </div>
+    <div class="who-head">
+      <div class="kicker" data-i18n="who.kicker">El equipo</div>
+      <h2 data-i18n="who.h2">Dos perfiles que se complementan</h2>
+      <p data-i18n="who.p">Procesos e IA por un lado, ingeniería de software por otro. En cada proyecto hablas directamente con quien lo construye.</p>
+    </div>
+    <div class="who-grid">
+      <article class="who-card">
+        <img class="ramiro" src="/images/ramiro.jpg" alt="Ramiro Santamaría" width="140" height="140" loading="lazy">
+        <h3>Ramiro Santamaría</h3>
+        <div class="role" data-i18n="who.ramiro.role">IA, automatización y gobierno del dato</div>
+        <p data-i18n="who.ramiro.p">Desarrollador full-stack con años en operaciones IT, integraciones con ERP y, ahora, agentes de IA que trabajan con las personas, no en su lugar.</p>
+        <a class="btn btn-outline" href="/equipo" data-i18n="who.ramiro.btn">Conoce a Ramiro →</a>
+      </article>
+      <article class="who-card">
+        <img src="/images/caye.webp" alt="Caye Ruiz" width="140" height="140" loading="lazy">
+        <h3>Caye Ruiz</h3>
+        <div class="role" data-i18n="who.caye.role">Software e ingeniería con IA · Android</div>
+        <p data-i18n="who.caye.p">Unos 20 años construyendo software en España, Suiza y Finlandia. Arquitectura Android, calidad de código y flujos de trabajo asistidos por IA.</p>
+        <a class="btn btn-outline" href="/equipo/caye" data-i18n="who.caye.btn">Conoce a Caye →</a>
+      </article>
     </div>
   </div>
 </section>
@@ -645,10 +678,15 @@
       "contacto.h2": "¿Empezamos por el diagnóstico? Es gratis.",
       "contacto.p": "Es el compromiso más pequeño y el que más claridad da: en unas horas sabrás exactamente qué digitalizar primero y por qué.",
       "contacto.btn": "Pedir diagnóstico gratuito",
-      "who.kicker": "Quién está detrás",
-      "who.h2": "Ramiro Santamaría",
-      "who.p": "Desarrollador full-stack y responsable de IT y seguridad en un grupo multinacional. Llevo años construyendo aplicaciones, integraciones con ERP y, ahora, agentes de IA que trabajan con las personas, no en su lugar. En cada proyecto hablas conmigo directamente.",
-      "who.btn": "Conoce al equipo →",
+      "who.kicker": "El equipo",
+      "who.h2": "Dos perfiles que se complementan",
+      "who.p": "Procesos e IA por un lado, ingeniería de software por otro. En cada proyecto hablas directamente con quien lo construye.",
+      "who.ramiro.role": "IA, automatización y gobierno del dato",
+      "who.ramiro.p": "Desarrollador full-stack con años en operaciones IT, integraciones con ERP y, ahora, agentes de IA que trabajan con las personas, no en su lugar.",
+      "who.ramiro.btn": "Conoce a Ramiro →",
+      "who.caye.role": "Software e ingeniería con IA · Android",
+      "who.caye.p": "Unos 20 años construyendo software en España, Suiza y Finlandia. Arquitectura Android, calidad de código y flujos de trabajo asistidos por IA.",
+      "who.caye.btn": "Conoce a Caye →",
       "footer.tagline": "Procesos que fluyen. IA con criterio.",
       "footer.team": "Equipo",
       "footer.legal": "Aviso legal",
@@ -766,10 +804,15 @@
       "contacto.h2": "Shall we start with the diagnosis? It's free.",
       "contacto.p": "It's the smallest commitment and the one that brings the most clarity: in a few hours you'll know exactly what to digitalize first, and why.",
       "contacto.btn": "Request a free diagnosis",
-      "who.kicker": "Who's behind it",
-      "who.h2": "Ramiro Santamaría",
-      "who.p": "Full-stack developer and head of IT and security at a multinational group. I've spent years building applications, ERP integrations and, now, AI agents that work with people, not instead of them. On every project you talk to me directly.",
-      "who.btn": "Meet the team →",
+      "who.kicker": "The team",
+      "who.h2": "Two profiles that complement each other",
+      "who.p": "Processes and AI on one side, software engineering on the other. On every project you talk directly to the people who build it.",
+      "who.ramiro.role": "AI, automation and data governance",
+      "who.ramiro.p": "Full-stack developer with years in IT operations, ERP integrations and, now, AI agents that work with people, not instead of them.",
+      "who.ramiro.btn": "Meet Ramiro →",
+      "who.caye.role": "Software engineering with AI · Android",
+      "who.caye.p": "Around 20 years building software in Spain, Switzerland and Finland. Android architecture, code quality and AI-assisted workflows.",
+      "who.caye.btn": "Meet Caye →",
       "footer.tagline": "Processes that flow. AI with judgement.",
       "footer.team": "Team",
       "footer.legal": "Legal notice",

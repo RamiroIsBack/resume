@@ -192,3 +192,14 @@
     width: 90%;
   }
 }
+
+/* Vertical portraits (e.g. /equipo/caye): keep them at a sensible height instead of full width. */
+.summary__photo.summary__photo--portrait {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 600px;
+  margin: 0 0 0 auto;
+  object-fit: cover;
+}

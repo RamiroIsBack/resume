@@ -4,14 +4,61 @@ import { useUI } from "../../context/UIContext";
 import TimeBox from "../presentational/TimeBox";
 import "../../css"; // eslint-disable-line no-unused-vars
 
+const SIDE = 6; // columns per side; the line sits in the middle column (13 in total)
+
+// Row-based timeline: one row per year mark, work on the left, studies on the right.
+// Grid areas are generated from the data, so no per-person CSS is needed.
+function RowsTimeLine({ rows, handleClick, screenSize, lang }) {
+  const areas = rows
+    .map((r, i) => {
+      const left = r.work ? Array(SIDE).fill(`w${i}`) : Array(SIDE).fill(".");
+      const right = r.studies ? Array(SIDE).fill(`s${i}`) : Array(SIDE).fill(".");
+      return `"${[...left, "l", ...right].join(" ")}"`;
+    })
+    .join(" ");
+  const rowsTemplate = `repeat(${rows.length}, var(--tl-row))`;
+
+  return (
+    <div className="timeLine__container timeLine__container--rows" style={{ gridTemplateRows: rowsTemplate, gridTemplateAreas: areas }}>
+      {rows.map((r, i) => (
+        <React.Fragment key={i}>
+          {r.work && (
+            <div style={{ gridArea: `w${i}` }}>
+              <TimeBox urlClick={handleClick} copy={r.work} screenSize={screenSize} lang={lang} />
+            </div>
+          )}
+          {r.studies && (
+            <div style={{ gridArea: `s${i}` }}>
+              <TimeBox urlClick={handleClick} copy={r.studies} screenSize={screenSize} lang={lang} />
+            </div>
+          )}
+        </React.Fragment>
+      ))}
+      <div className="line" />
+      <div
+        className="year__container"
+        style={{ gridTemplateRows: rowsTemplate, gridTemplateAreas: rows.map((_, i) => `"y${i} y${i}"`).join(" ") }}
+      >
+        {rows.map((r, i) => (
+          <div className="year__badge" key={i} style={{ gridArea: `y${i}` }}>{r.year}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function TimeLineContainer() {
-  const { timeLineList } = useCopy();
+  const { timeLineList, timeLineRows } = useCopy();
   const { screenSize, lang } = useUI();
 
   function handleClick(url) {
     if (url !== "falta") {
       window.open(url, "_blank");
     }
+  }
+
+  if (timeLineRows) {
+    return <RowsTimeLine rows={timeLineRows} handleClick={handleClick} screenSize={screenSize} lang={lang} />;
   }
 
   const timeLineJsx = timeLineList.length !== 0

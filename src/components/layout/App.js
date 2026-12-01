@@ -10,6 +10,7 @@ import JobsLayout from "./JobsLayout";
 import CollaboratorsContainer from "../containers/CollaboratorsContainer";
 import { useCopy } from "../../utils/useCopy";
 import { cauceUrl } from "../../utils/cauceUrl";
+import { PEOPLE, currentPersonId } from "../../data/people";
 import {
   AsyncModalContainer,
   AsyncFooterContainer,
@@ -63,15 +64,35 @@ function BrandStrip({ lang, setLang, t }) {
         </svg>
         <span className="brand__strip__text">{t.backToCauce}</span>
       </a>
+      <TeamSwitcher t={t} />
       <LangToggle lang={lang} setLang={setLang} />
     </div>
+  );
+}
+
+// "Team: Ramiro · Caye" — jumps between the team pages; the current one is not a link.
+function TeamSwitcher({ t }) {
+  const current = currentPersonId();
+  return (
+    <nav className="team__switcher" aria-label={t.teamLabel}>
+      <span className="team__switcher__label">{t.teamLabel}</span>
+      {Object.entries(PEOPLE).map(([id, person], i) => (
+        <React.Fragment key={id}>
+          {i > 0 && <span className="team__switcher__sep" aria-hidden="true">·</span>}
+          {id === current
+            ? <span className="team__switcher__item team__switcher__item--current" aria-current="page">{person.label}</span>
+            : <a className="team__switcher__item" href={cauceUrl(person.path)}>{person.label}</a>}
+        </React.Fragment>
+      ))}
+    </nav>
   );
 }
 
 function App() {
   const { screenSize, sectionSelected, imgLoaded, lang, workModal, serviceModal, chageScreenWidth, changeScrollIndicator, setLang } = useUI();
   const t = ui[lang];
-  const { collaboratorsList } = useCopy();
+  const { collaboratorsList, worksList, aiProjectsList, talksList } = useCopy();
+  const hasWork = worksList.length + aiProjectsList.length + talksList.length > 0;
 
   const summarySection  = useRef(null);
   const workSection     = useRef(null);
@@ -141,19 +162,21 @@ function App() {
           </div>
         )}
 
-        <div className="JobsLayout" id="workContainer" ref={workSection}>
-          <Waypoint
-            topOffset={"-200px"}
-            bottomOffset={200}
-            onPositionChange={({ currentPosition }) => {
-              if (currentPosition === "inside")       changeScrollIndicator("work");
-              else if (currentPosition === "below")   changeScrollIndicator("summary");
-              else if (currentPosition === "above")   changeScrollIndicator("services");
-            }}
-          />
-          {imgLoaded && <div className="section__headline">{t.sectionWork}</div>}
-          <JobsLayout />
-        </div>
+        {hasWork && (
+          <div className="JobsLayout" id="workContainer" ref={workSection}>
+            <Waypoint
+              topOffset={"-200px"}
+              bottomOffset={200}
+              onPositionChange={({ currentPosition }) => {
+                if (currentPosition === "inside")       changeScrollIndicator("work");
+                else if (currentPosition === "below")   changeScrollIndicator("summary");
+                else if (currentPosition === "above")   changeScrollIndicator("services");
+              }}
+            />
+            {imgLoaded && <div className="section__headline">{t.sectionWork}</div>}
+            <JobsLayout />
+          </div>
+        )}
 
         <div className="ServicesContainer" id="servicesContainer" ref={servicesSection}>
           {imgLoaded && <div className="section__headline">{t.sectionSkills}</div>}

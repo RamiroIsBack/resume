@@ -379,3 +379,26 @@
     position: absolute;
   }
 }
+
+/* Row-based timeline (TimeLineContainer, used by /equipo/caye): rows and areas come from the data. */
+.timeLine__container--rows {
+  --tl-row: 200px;
+}
+.year__badge {
+  display: inline-block;
+  background-color: white;
+  border: 1px solid rgb(2, 145, 171);
+  border-radius: 10px;
+  padding-left: 6px;
+  padding-right: 6px;
+  position: absolute;
+}
+@media screen and (max-width: 705px) {
+  .timeLine__container--rows {
+    --tl-row: 220px;
+  }
+  .year__badge {
+    top: -15px;
+    font-size: 12px;
+  }
+}

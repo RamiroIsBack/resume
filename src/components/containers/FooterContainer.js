@@ -32,6 +32,8 @@ function FooterContainer() {
   let emailCopy = {};
   let telCopy = {};
   let downloadCopy = {};
+  let webCopy = null;
+  let bookingCopy = null;
   const connectList = [];
 
   if (footerList.length !== 0) {
@@ -40,6 +42,8 @@ function FooterContainer() {
       if (item.nombre === "gMaps")       gMapsCopy = item;
       if (item.nombre === "email")       emailCopy = item;
       if (item.nombre === "tel")         telCopy = item;
+      if (item.nombre === "web")         webCopy = item;
+      if (item.nombre === "booking")     bookingCopy = item;
       else if (["stackOverFlow", "linkedIn", "gitHub"].includes(item.nombre)) {
         connectList.push(
           <div key={i} onClick={handleClick} id={item.urlLink}>
@@ -66,14 +70,26 @@ function FooterContainer() {
           />
         )}
       </div>
-      <div className="footer__tel__container">
-        <div className="footer__tel">
-          <a href={"tel:" + telCopy.urlLink} style={{ color: "white", fontWeight: "bold" }}>{telCopy.urlLink}</a>
+      {telCopy.urlLink && (
+        <div className="footer__tel__container">
+          <div className="footer__tel">
+            <a href={"tel:" + telCopy.urlLink} style={{ color: "white", fontWeight: "bold" }}>{telCopy.urlLink}</a>
+          </div>
+          <div className="footer__tel__pic">
+            <img className="footer__picPhoto" alt="tel" src={telCopy.urlPic} width="40" height="40" loading="lazy" decoding="async" />
+          </div>
         </div>
-        <div className="footer__tel__pic">
-          <img className="footer__picPhoto" alt="tel" src={telCopy.urlPic} width="40" height="40" loading="lazy" decoding="async" />
+      )}
+      {!telCopy.urlLink && webCopy && (
+        <div className="footer__tel__container">
+          <div className="footer__tel">
+            <a href={webCopy.urlLink} target="_blank" rel="noopener noreferrer" style={{ color: "white", fontWeight: "bold" }}>{webCopy.label}</a>
+          </div>
+          <div className="footer__tel__pic">
+            <img className="footer__picPhoto" alt="web" src={webCopy.urlPic} width="40" height="40" loading="lazy" decoding="async" />
+          </div>
         </div>
-      </div>
+      )}
       <div className="footer__mail__container">
         <div className="footer__mail">
           <a href={"mailto:" + emailCopy.urlLink} style={{ color: "white", fontWeight: "bold" }}>{emailCopy.urlLink}</a>
@@ -83,18 +99,34 @@ function FooterContainer() {
         </div>
       </div>
       <div className="footer__connect__foto__container">{connectList}</div>
-      <div className="footer__download__foto__container">
-        <div className="footer__download__text__link__container">
-          <a href={downloadCopy.urlLink} download style={{ color: "inherit", textDecoration: "none" }}>
-            <p className="footer__download__text">{t.downloadCV}</p>
-          </a>
+      {downloadCopy.urlLink && (
+        <div className="footer__download__foto__container">
+          <div className="footer__download__text__link__container">
+            <a href={downloadCopy.urlLink} download style={{ color: "inherit", textDecoration: "none" }}>
+              <p className="footer__download__text">{t.downloadCV}</p>
+            </a>
+          </div>
+          <div className="footer__download__foto__link__container">
+            <a href={downloadCopy.urlLink} download>
+              <img className="footer__download__foto" src={downloadCopy.urlPic} alt="download CV" width="40" height="40" loading="lazy" decoding="async" />
+            </a>
+          </div>
         </div>
-        <div className="footer__download__foto__link__container">
-          <a href={downloadCopy.urlLink} download>
-            <img className="footer__download__foto" src={downloadCopy.urlPic} alt="download CV" width="40" height="40" loading="lazy" decoding="async" />
-          </a>
+      )}
+      {!downloadCopy.urlLink && bookingCopy && (
+        <div className="footer__download__foto__container">
+          <div className="footer__download__text__link__container">
+            <a href={bookingCopy.urlLink} target="_blank" rel="noopener noreferrer" style={{ color: "inherit", textDecoration: "none" }}>
+              <p className="footer__download__text">{t.bookCall}</p>
+            </a>
+          </div>
+          <div className="footer__download__foto__link__container">
+            <a href={bookingCopy.urlLink} target="_blank" rel="noopener noreferrer">
+              <img className="footer__download__foto" src={bookingCopy.urlPic} alt={t.bookCall} width="40" height="40" loading="lazy" decoding="async" />
+            </a>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

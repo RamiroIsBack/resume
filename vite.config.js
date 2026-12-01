@@ -6,6 +6,7 @@ import { resolve } from 'path'
 const cauceRoutes = {
   '/': '/digitalizacion.html',
   '/equipo': '/index.html',
+  '/equipo/caye': '/equipo-caye.html',
   '/aviso-legal': '/aviso-legal.html',
   '/privacidad': '/privacidad.html',
 }
@@ -39,6 +40,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        equipoCaye: resolve(__dirname, 'equipo-caye.html'),
         digitalizacion: resolve(__dirname, 'digitalizacion.html'),
         avisoLegal: resolve(__dirname, 'aviso-legal.html'),
         privacidad: resolve(__dirname, 'privacidad.html'),
