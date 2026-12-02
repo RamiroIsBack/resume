@@ -20,8 +20,8 @@ function IntroContainer() {
           style={animeIt}
           src={urlPic}
           alt=""
-          width="1600"
-          height="860"
+          width={introCopy.width || 1600}
+          height={introCopy.height || 860}
           fetchpriority="high"
           onLoad={() => setImgLoaded(true)}
           onError={() => console.log("waiting for intro img")}

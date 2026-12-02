@@ -7,6 +7,8 @@
   transition: min-height 0.35s ease;
 }
 .intro__foto {
+  display: block;
+  width: 100%;
   max-height: 100%;
   max-width: 100%;
   height: auto;

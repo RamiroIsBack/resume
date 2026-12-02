@@ -21,7 +21,9 @@ export const profile = {
 
 export const introPic = {
   nombre: "introPic",
-  urlPic: "/images/cv/hero-climbing.webp",
+  urlPic: "/images/cv/hero-caye.webp",
+  width: 1200,
+  height: 630,
 };
 
 export const summaryPic = {
