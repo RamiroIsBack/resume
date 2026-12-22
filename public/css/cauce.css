@@ -127,7 +127,7 @@ footer.site-footer .legal-owner{font-size:12.5px;margin-top:8px;}
 .legal th{background:var(--surface-alt);font-weight:600;width:34%;}
 .legal td{overflow-wrap:anywhere;}
 
-@media (max-width:860px){
+@media (max-width:1000px){
   nav.links{display:none;}
 }
 @media (max-width:600px){

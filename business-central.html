@@ -86,7 +86,7 @@
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/cauce.css?v=20261124">
+<link rel="stylesheet" href="/css/cauce.css?v=20261222">
 <style>
   /* HERO */
   .hero{background:var(--brand-deep);color:var(--on-brand);padding:80px 0 72px;}
@@ -139,6 +139,8 @@
   .case-card p{font-size:15px;color:var(--ink-muted);margin:0;}
   .case-card .result{background:var(--brand-tint);border-radius:var(--r-md);padding:12px 14px;font-size:14.5px;color:var(--ink);margin-top:auto;}
   .case-card .result strong{color:var(--brand-deep);}
+  .case-card .case-link{color:var(--brand);font-weight:600;font-size:14.5px;}
+  .faq details p a{color:var(--brand);font-weight:600;}
   .cases-note{margin:28px auto 0;max-width:680px;text-align:center;font-size:14px;color:var(--on-brand-muted);}
 
   /* CÓMO TRABAJAMOS */
@@ -221,6 +223,7 @@
       <a href="#casos" data-i18n="nav.cases">Casos</a>
       <a href="#asistente-al" data-i18n="nav.assistant">Asistente AL</a>
       <a href="#preguntas" data-i18n="nav.faq">Preguntas</a>
+      <a href="/blog">Blog</a>
       <a href="/" data-i18n="nav.home">Consultoría IA</a>
     </nav>
     <div class="nav-right">
@@ -315,6 +318,7 @@
         <h3 data-i18n="c1.h3">Pedidos por email directos al ERP</h3>
         <p data-i18n="c1.p">Los pedidos llegaban por correo y se tecleaban línea a línea. Ahora el Sales Order Agent de Business Central, con un middleware propio, identifica al cliente y los artículos y deja el pedido preparado para revisar.</p>
         <div class="result" data-i18n="c1.result">En el piloto, <strong>el 97 % de las líneas de pedido entran sin intervención manual</strong>.</div>
+        <a class="case-link" href="/blog/automatizar-pedidos-email-business-central" data-i18n="c1.link">Cómo lo hicimos, paso a paso →</a>
       </article>
       <article class="case-card">
         <div class="who" data-i18n="c2.who">Grupo multiempresa</div>
@@ -395,7 +399,7 @@
       </details>
       <details>
         <summary data-i18n="q2">¿Se puede automatizar la entrada de pedidos en Business Central?</summary>
-        <p data-i18n="a2">Sí. Los pedidos que llegan por correo, en PDF, Excel o texto, se leen, se identifica al cliente y los artículos y el pedido queda preparado en Business Central para que una persona lo revise. Combinamos el Sales Order Agent de Microsoft con middleware propio cuando el estándar no basta: en un piloto real, el 97 % de las líneas de pedido entraron sin intervención manual.</p>
+        <p data-i18n="a2">Sí. Los pedidos que llegan por correo, en PDF, Excel o texto, se leen, se identifica al cliente y los artículos y el pedido queda preparado en Business Central para que una persona lo revise. Combinamos el Sales Order Agent de Microsoft con middleware propio cuando el estándar no basta: en un piloto real, el 97 % de las líneas de pedido entraron sin intervención manual. <a href="/blog/automatizar-pedidos-email-business-central">Lo contamos en detalle en el blog →</a></p>
       </details>
       <details>
         <summary data-i18n="q3">¿Cuánto cuesta un piloto?</summary>
@@ -439,6 +443,7 @@
     <div class="footer-links">
       <a href="/" data-i18n="footer.home">Inicio</a>
       <a href="/business-central">Business Central</a>
+      <a href="/blog">Blog</a>
       <a href="/equipo" data-i18n="footer.team">Equipo</a>
       <a href="mailto:ramiro.santamaria.alvarez@gmail.com">ramiro.santamaria.alvarez@gmail.com</a>
       <a href="/aviso-legal" data-i18n="footer.legal">Aviso legal</a>
@@ -498,6 +503,7 @@
     "c1.h3": "Email orders straight into the ERP",
     "c1.p": "Orders arrived by email and were typed in line by line. Now the Business Central Sales Order Agent, with custom middleware, identifies the customer and the items and leaves the order ready to review.",
     "c1.result": "In the pilot, <strong>97% of order lines go in with no manual intervention</strong>.",
+    "c1.link": "How we did it, step by step (in Spanish) →",
     "c2.who": "Multi-company group",
     "c2.h3": "Supplier invoices",
     "c2.p": "Reading the invoices that arrive by email and proposing how to post them in Business Central, in the right group company.",
@@ -527,7 +533,7 @@
     "q1": "What is an AL extension?",
     "a1": "AL is Microsoft's language for extending Business Central. An extension adds tables, pages, reports or business logic on top of the standard app without modifying the base application, so Microsoft's updates keep working. It is deployed as a per-tenant extension, just for your company.",
     "q2": "Can order entry in Business Central be automated?",
-    "a2": "Yes. Orders that arrive by email, as PDF, Excel or plain text, are read, the customer and items are identified, and the order is left ready in Business Central for a person to review. We combine Microsoft's Sales Order Agent with custom middleware when the standard app isn't enough: in a real pilot, 97% of order lines went in with no manual intervention.",
+    "a2": "Yes. Orders that arrive by email, as PDF, Excel or plain text, are read, the customer and items are identified, and the order is left ready in Business Central for a person to review. We combine Microsoft's Sales Order Agent with custom middleware when the standard app isn't enough: in a real pilot, 97% of order lines went in with no manual intervention. <a href=\"/blog/automatizar-pedidos-email-business-central\">More detail on our blog (in Spanish) →</a>",
     "q3": "How much does a pilot cost?",
     "a3": "The initial diagnosis is free. After that, the pilot is budgeted per phase, with a fixed amount agreed before we start. Business Central development is billed from €40 per hour, depending on the project's complexity.",
     "q4": "Do you work remotely across Spain?",

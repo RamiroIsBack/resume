@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Blog de Cauce IA</title>
+  <link>https://cauce-ia.es/blog</link>
+  <atom:link href="https://cauce-ia.es/blog/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Automatización de procesos, agentes de IA y Business Central para pymes.</description>
+  <language>es</language>
+  <item>
+    <title>Cómo automatizar la entrada de pedidos por email en Business Central</title>
+    <link>https://cauce-ia.es/blog/automatizar-pedidos-email-business-central</link>
+    <guid>https://cauce-ia.es/blog/automatizar-pedidos-email-business-central</guid>
+    <pubDate>Tue, 22 Dec 2026 09:00:00 GMT</pubDate>
+    <description>Cómo pasar los pedidos que llegan por correo a Business Central sin teclearlos: agente de pedidos de Copilot, middleware propio y un caso real con el 97 % de líneas automáticas.</description>
+  </item>
+</channel>
+</rss>

@@ -4,6 +4,7 @@
 #   cauce-ia.es/equipo        -> index.html (app React del CV)
 #   cauce-ia.es/equipo/caye   -> equipo-caye.html (misma app, página de Caye)
 #   cauce-ia.es/business-central -> business-central.html (servicio Business Central)
+#   cauce-ia.es/blog, /blog/<slug> -> blog.html, blog-<slug>.html (generados con scripts/build-blog.mjs)
 #   cauce-ia.es/aviso-legal, /privacidad -> páginas legales
 #   cauce-ia.com y ramirosantamaria.com -> 301 a cauce-ia.es (ver abajo)
 # Las reglas de dominio casan solo con el dominio exacto y su www: los subdominios
@@ -61,6 +62,12 @@ RewriteRule ^equipo/caye/?$ equipo-caye.html [L]
 
 # Página de servicio de Business Central
 RewriteRule ^business-central/?$ business-central.html [L]
+
+# Blog. Los artículos son ficheros sueltos (blog-<slug>.html) y no hay carpeta blog/, para que /blog no
+# choque con un directorio y acabe redirigido a /blog/.
+RewriteRule ^blog/?$ blog.html [L]
+RewriteRule ^blog/feed\.xml$ blog-feed.xml [L]
+RewriteRule ^blog/([a-z0-9-]+)/?$ blog-$1.html [L]
 
 # URLs limpias de las páginas legales
 RewriteRule ^(aviso-legal|privacidad)/?$ $1.html [L]
