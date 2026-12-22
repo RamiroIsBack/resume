@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="page-title">Desarrollo AL y agentes IA para Business Central | Cauce IA</title>
+<meta id="page-description" name="description" content="Desarrollo AL y agentes de IA para Microsoft Dynamics 365 Business Central: automatización de pedidos y facturas para pymes en toda España. Desde 40 €/h.">
+<link rel="canonical" href="https://cauce-ia.es/business-central">
+<link rel="alternate" hreflang="es" href="https://cauce-ia.es/business-central">
+<link rel="alternate" hreflang="x-default" href="https://cauce-ia.es/business-central">
+<link rel="icon" type="image/svg+xml" href="/brand/cauce-ia-simbolo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
+<meta name="theme-color" content="#134E4A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cauce IA">
+<meta property="og:title" content="Desarrollo AL y agentes IA para Business Central | Cauce IA">
+<meta property="og:description" content="Extensiones AL, integraciones y agentes de IA para Microsoft Dynamics 365 Business Central. Diagnóstico gratis; desde 40 €/hora.">
+<meta property="og:url" content="https://cauce-ia.es/business-central">
+<meta property="og:image" content="https://cauce-ia.es/brand/og-business-central.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://cauce-ia.es/business-central#servicio",
+      "name": "Desarrollo AL y agentes de IA para Microsoft Dynamics 365 Business Central",
+      "serviceType": "Desarrollo AL, extensiones, integraciones y agentes de IA para Business Central",
+      "description": "Extensiones AL, integraciones con APIs externas, automatización de pedidos y facturas de proveedor, agentes Copilot de Business Central, middleware propio y migración desde Dynamics GP.",
+      "url": "https://cauce-ia.es/business-central",
+      "areaServed": { "@type": "Country", "name": "España" },
+      "provider": {
+        "@type": "ProfessionalService",
+        "name": "Cauce IA",
+        "url": "https://cauce-ia.es/"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "EUR",
+        "priceSpecification": {
+          "@type": "UnitPriceSpecification",
+          "minPrice": 40,
+          "priceCurrency": "EUR",
+          "unitText": "HOUR"
+        }
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué es una extensión AL?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AL es el lenguaje de Microsoft para ampliar Business Central. Una extensión añade tablas, páginas, informes o lógica de negocio sobre el estándar sin modificar la aplicación base, así que las actualizaciones de Microsoft siguen funcionando. Se despliega como extensión per-tenant, solo para tu empresa." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Se puede automatizar la entrada de pedidos en Business Central?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. Los pedidos que llegan por correo, en PDF, Excel o texto, se leen, se identifica al cliente y los artículos y el pedido queda preparado en Business Central para que una persona lo revise. Combinamos el Sales Order Agent de Microsoft con middleware propio cuando el estándar no basta: en un piloto real, el 97 % de las líneas de pedido entraron sin intervención manual." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta un piloto?",
+          "acceptedAnswer": { "@type": "Answer", "text": "El diagnóstico inicial es gratis. Después el piloto se presupuesta por fases, con importe cerrado antes de empezar. El desarrollo en Business Central se factura desde 40 € por hora, según la complejidad del proyecto." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Trabajáis en remoto en toda España?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Sí. Trabajamos en remoto con empresas de toda España, directamente sobre tu Business Central y tu Microsoft 365, y siempre empezando en un entorno sandbox." }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué son los agentes de Copilot en Business Central?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Son agentes de IA que Microsoft incluye en Business Central, como el Sales Order Agent, que prepara pedidos de venta a partir de correos, o el Payables Agent, que registra facturas de proveedor. Los configuramos, los ajustamos a tus datos y, cuando no llegan, los completamos con desarrollo propio, siempre con una persona que valida." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/cauce.css?v=20261124">
+<style>
+  /* HERO */
+  .hero{background:var(--brand-deep);color:var(--on-brand);padding:80px 0 72px;}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid rgba(255,255,255,0.3);border-radius:999px;
+    color:var(--on-brand-muted);font-size:13px;font-weight:500;letter-spacing:0.2px;
+    padding:5px 14px;margin-bottom:22px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-light);}
+  h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:0 0 20px;letter-spacing:-0.8px;font-weight:600;}
+  h1 .accent{color:var(--brand-light);}
+  .hero p.lead{font-size:17px;color:var(--on-brand-muted);max-width:560px;margin:0 0 30px;}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+  .hero-rate{border:1px solid rgba(255,255,255,0.22);border-radius:var(--r-lg);padding:26px;}
+  .hero-rate .from{font-size:14px;color:var(--on-brand-muted);font-weight:500;}
+  .hero-rate .num{font-family:var(--font-display);font-size:44px;font-weight:600;letter-spacing:-1px;line-height:1.1;}
+  .hero-rate .num span{font-family:var(--font-sans);font-size:17px;font-weight:500;color:var(--on-brand-muted);}
+  .hero-rate .label{font-size:13.5px;color:var(--on-brand-muted);margin-top:4px;}
+  .hero-rate ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .hero-rate li{display:flex;gap:10px;font-size:14.5px;align-items:flex-start;}
+  .hero-rate li .tick{color:var(--brand-light);font-weight:700;}
+
+  /* SECCIONES */
+  section{padding:76px 0;}
+  .section-head{max-width:680px;margin:0 auto 44px;text-align:center;}
+  .section-head .kicker{text-transform:uppercase;font-size:12.5px;font-weight:600;letter-spacing:1.2px;color:var(--brand);margin-bottom:10px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 14px;letter-spacing:-0.5px;font-weight:600;}
+  .section-head p{color:var(--ink-muted);font-size:16px;margin:0;}
+
+  /* QUÉ HACEMOS */
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px 24px;}
+  .service-card .icon{
+    width:40px;height:40px;border-radius:var(--r-md);background:var(--brand-tint);color:var(--brand-deep);
+    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+  }
+  .service-card h3{font-size:18px;font-weight:600;margin:0 0 8px;}
+  .service-card p{font-size:15px;color:var(--ink-muted);margin:0;}
+
+  /* CASOS */
+  .cases-section{background:var(--brand-deep);color:var(--on-brand);}
+  .cases-section .section-head .kicker{color:var(--brand-light);}
+  .cases-section .section-head p{color:var(--on-brand-muted);}
+  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .case-card{background:var(--white);color:var(--ink);border-radius:var(--r-lg);padding:26px 24px;display:flex;flex-direction:column;gap:12px;min-width:0;}
+  .case-card .who{font-size:12px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;color:var(--brand);}
+  .case-card h3{font-size:19px;font-weight:600;margin:0;}
+  .case-card p{font-size:15px;color:var(--ink-muted);margin:0;}
+  .case-card .result{background:var(--brand-tint);border-radius:var(--r-md);padding:12px 14px;font-size:14.5px;color:var(--ink);margin-top:auto;}
+  .case-card .result strong{color:var(--brand-deep);}
+  .cases-note{margin:28px auto 0;max-width:680px;text-align:center;font-size:14px;color:var(--on-brand-muted);}
+
+  /* CÓMO TRABAJAMOS */
+  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .how-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px 24px;}
+  .how-card .n{
+    width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--on-brand);
+    display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;margin-bottom:14px;
+  }
+  .how-card h3{font-size:18px;font-weight:600;margin:0 0 8px;}
+  .how-card p{font-size:15px;color:var(--ink-muted);margin:0;}
+  .network{
+    margin-top:28px;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--r-lg);
+    padding:20px 24px;font-size:15px;
+  }
+  .network strong{color:var(--brand-deep);}
+
+  /* ASISTENTE AL */
+  .assistant-section{background:var(--surface-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+  .assistant{
+    max-width:880px;margin:0 auto;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);
+    padding:32px;display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start;
+  }
+  .agent-avatar{width:120px;height:120px;}
+  .assistant h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px;font-weight:600;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .badge-ai{
+    font-family:var(--font-sans);font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-tint);
+    border:1px solid #FCD34D;border-radius:999px;padding:4px 12px;text-transform:uppercase;letter-spacing:0.6px;white-space:nowrap;
+  }
+  .assistant p{color:var(--ink-muted);font-size:16px;margin:0 0 16px;}
+  .assistant ul{margin:0 0 18px;padding-left:20px;color:var(--ink);font-size:15.5px;}
+  .assistant li{margin-bottom:6px;}
+  .assistant .supervised{
+    background:var(--brand-tint);border-radius:var(--r-md);padding:12px 16px;font-size:15px;color:var(--ink);margin:0;
+  }
+  .assistant .supervised strong{color:var(--brand-deep);}
+
+  /* PREGUNTAS */
+  .faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+  .faq details{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:0 22px;}
+  .faq summary{
+    cursor:pointer;list-style:none;padding:18px 28px 18px 0;position:relative;
+    font-family:var(--font-display);font-size:17.5px;font-weight:600;
+  }
+  .faq summary::-webkit-details-marker{display:none;}
+  .faq summary::after{content:"+";position:absolute;right:0;top:15px;font-size:22px;color:var(--brand);font-weight:500;}
+  .faq details[open] summary::after{content:"−";}
+  .faq details p{margin:0 0 18px;color:var(--ink-muted);font-size:15.5px;}
+
+  /* CTA FINAL */
+  .cta{background:var(--brand-deep);color:var(--on-brand);border-radius:var(--r-lg);padding:52px 44px;text-align:center;}
+  .cta h2{font-size:clamp(24px,3vw,32px);margin:0 0 12px;font-weight:600;}
+  .cta p{font-size:16px;color:var(--on-brand-muted);margin:0 auto 26px;max-width:540px;}
+  .cta .hero-actions{justify-content:center;}
+
+  @media (max-width:860px){
+    .hero .wrap{grid-template-columns:1fr;}
+    .service-grid,.case-grid,.how-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .hero{padding:56px 0 52px;}
+    section{padding:56px 0;}
+    .assistant{grid-template-columns:1fr;padding:24px 20px;gap:16px;}
+    .agent-avatar{width:84px;height:84px;}
+    .cta{padding:40px 22px;}
+    .faq details{padding:0 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="Cauce IA, inicio">
+      <svg viewBox="0 0 88 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"><path d="M6 10 C30 10 30 32 54 32" stroke="#0F766E"/><path d="M6 32 L54 32" stroke="#0F766E"/><path d="M6 54 C30 54 30 32 54 32" stroke="#0F766E"/><path d="M54 32 L70 32" stroke="#B45309"/></g><circle cx="76" cy="32" r="7" fill="#B45309"/></svg>
+      <span class="wordmark">cauce <b>IA</b></span>
+    </a>
+    <nav class="links">
+      <a href="#que-hacemos" data-i18n="nav.what">Qué hacemos</a>
+      <a href="#casos" data-i18n="nav.cases">Casos</a>
+      <a href="#asistente-al" data-i18n="nav.assistant">Asistente AL</a>
+      <a href="#preguntas" data-i18n="nav.faq">Preguntas</a>
+      <a href="/" data-i18n="nav.home">Consultoría IA</a>
+    </nav>
+    <div class="nav-right">
+      <div class="pill-lang is-es" id="lang-pill" role="button" tabindex="0" aria-label="Switch to English">
+        <div class="slider"></div>
+        <span class="lbl-en">EN</span>
+        <span class="lbl-es">ES</span>
+      </div>
+      <a class="pill-link" href="/equipo" data-i18n="nav.team">Equipo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero on-dark">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Microsoft Dynamics 365 Business Central</span></span>
+      <h1 data-i18n="hero.h1">Desarrollo AL y agentes de IA para <span class="accent">Microsoft Dynamics 365 Business Central</span></h1>
+      <p class="lead" data-i18n="hero.lead">Extensiones a medida, integraciones y agentes de IA que meten en el ERP los pedidos y las facturas que hoy alguien teclea a mano. Sin tocar la aplicación base y con una persona que valida antes de producción.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="mailto:ramiro.santamaria.alvarez@gmail.com?subject=Diagnóstico%20gratuito%20·%20Business%20Central" data-i18n="hero.cta1">Pedir diagnóstico gratuito</a>
+        <a class="btn btn-ghost" href="#casos" data-i18n="hero.cta2">Ver casos reales</a>
+      </div>
+    </div>
+    <div class="hero-rate">
+      <div class="from" data-i18n="rate.from">Desde</div>
+      <div class="num" data-i18n="rate.amount">40 € <span>/ hora</span></div>
+      <div class="label" data-i18n="rate.label">Desarrollo en Business Central, según complejidad</div>
+      <ul>
+        <li><span class="tick" aria-hidden="true">✓</span> <span data-i18n="rate.li1">Diagnóstico inicial gratis</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span> <span data-i18n="rate.li2">Presupuesto cerrado por fases antes de empezar</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span> <span data-i18n="rate.li3">Sandbox primero; producción tras tu validación</span></li>
+        <li><span class="tick" aria-hidden="true">✓</span> <span data-i18n="rate.li4">Código documentado y entregado a tu empresa</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="que-hacemos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="what.kicker">Qué hacemos</div>
+      <h2 data-i18n="what.h2">Business Central a la medida de tu proceso</h2>
+      <p data-i18n="what.p">Del ajuste pequeño en una página al agente que procesa pedidos solo. Siempre con el modelo de extensiones de Microsoft, para que las actualizaciones sigan funcionando.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6"/><path d="M16 6l6 6-6 6"/></svg></div>
+        <h3 data-i18n="s1.h3">Extensiones AL</h3>
+        <p data-i18n="s1.p">Tablas, páginas, informes y lógica de negocio sobre el estándar, sin tocar la aplicación base.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div>
+        <h3 data-i18n="s2.h3">Integraciones con APIs externas</h3>
+        <p data-i18n="s2.p">Business Central conectado con otras aplicaciones y servicios, con los datos sincronizados sin copiarlos a mano.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h3 data-i18n="s3.h3">Automatización de pedidos y facturas</h3>
+        <p data-i18n="s3.p">Pedidos de venta y facturas de proveedor que llegan por correo y entran en el ERP listos para revisar.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></svg></div>
+        <h3 data-i18n="s4.h3">Agentes Copilot de Business Central</h3>
+        <p data-i18n="s4.p">Sales Order Agent y Payables Agent configurados y ajustados a tus datos y a tu forma de trabajar.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></svg></div>
+        <h3 data-i18n="s5.h3">Middleware propio</h3>
+        <p data-i18n="s5.p">Cuando el estándar no llega: servicios que preparan y validan los datos antes de que entren en Business Central.</p>
+      </div>
+      <div class="service-card">
+        <div class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h14"/><path d="M13 6l6 6-6 6"/><path d="M4 5v14"/></svg></div>
+        <h3 data-i18n="s6.h3">Migración desde Dynamics GP</h3>
+        <p data-i18n="s6.p">Paso de datos y procesos de Dynamics GP a Business Central, por fases y sin parar la operativa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cases-section" id="casos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="cases.kicker">Casos reales</div>
+      <h2 data-i18n="cases.h2">Ya funcionando en empresas</h2>
+      <p data-i18n="cases.p">Proyectos reales en Business Central. Por confidencialidad no damos nombres.</p>
+    </div>
+    <div class="case-grid">
+      <article class="case-card">
+        <div class="who" data-i18n="c1.who">Empresa industrial</div>
+        <h3 data-i18n="c1.h3">Pedidos por email directos al ERP</h3>
+        <p data-i18n="c1.p">Los pedidos llegaban por correo y se tecleaban línea a línea. Ahora el Sales Order Agent de Business Central, con un middleware propio, identifica al cliente y los artículos y deja el pedido preparado para revisar.</p>
+        <div class="result" data-i18n="c1.result">En el piloto, <strong>el 97 % de las líneas de pedido entran sin intervención manual</strong>.</div>
+      </article>
+      <article class="case-card">
+        <div class="who" data-i18n="c2.who">Grupo multiempresa</div>
+        <h3 data-i18n="c2.h3">Facturas de proveedor</h3>
+        <p data-i18n="c2.p">Lectura de las facturas que llegan por correo y propuesta de registro en Business Central, en la empresa del grupo que corresponde.</p>
+        <div class="result" data-i18n="c2.result">El equipo de contabilidad <strong>solo valida</strong>; ya no teclea.</div>
+      </article>
+      <article class="case-card">
+        <div class="who" data-i18n="c3.who">Grupo internacional</div>
+        <h3 data-i18n="c3.h3">Extensiones AL a medida</h3>
+        <p data-i18n="c3.p">Flujos de trabajo a medida, integraciones automáticas con APIs externas y personalizaciones del módulo financiero.</p>
+        <div class="result" data-i18n="c3.result">Desplegadas como <strong>extensiones per-tenant</strong>, sin tocar la aplicación base.</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="como-trabajamos">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="how.kicker">Cómo trabajamos</div>
+      <h2 data-i18n="how.h2">Seguro para tu ERP, de principio a fin</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card">
+        <div class="n">1</div>
+        <h3 data-i18n="h1.h3">Sandbox primero</h3>
+        <p data-i18n="h1.p">Todo se desarrolla y se prueba en un entorno sandbox de Business Central, con tus datos de prueba, nunca directamente en producción.</p>
+      </div>
+      <div class="how-card">
+        <div class="n">2</div>
+        <h3 data-i18n="h2.h3">Validación humana</h3>
+        <p data-i18n="h2.p">Antes de pasar a producción, tu equipo revisa y aprueba. Los agentes de IA proponen; una persona decide.</p>
+      </div>
+      <div class="how-card">
+        <div class="n">3</div>
+        <h3 data-i18n="h3.h3">Código documentado y tuyo</h3>
+        <p data-i18n="h3.p">El código de las extensiones se documenta y se entrega a tu empresa. Sin dependencias ocultas.</p>
+      </div>
+    </div>
+    <div class="network" data-i18n="how.network"><strong>Proyectos grandes:</strong> para proyectos de mayor volumen contamos con una red de desarrolladores AL de confianza.</div>
+  </div>
+</section>
+
+<section class="assistant-section" id="asistente-al">
+  <div class="wrap">
+    <div class="assistant">
+      <svg class="agent-avatar" viewBox="0 0 120 120" role="img" aria-label="Icono del Asistente AL, agente de IA">
+        <rect x="4" y="4" width="112" height="112" rx="28" fill="#134E4A"/>
+        <path d="M44 42 L26 60 L44 78" fill="none" stroke="#2DD4BF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M76 42 L94 60 L76 78" fill="none" stroke="#2DD4BF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M60 44 l4.2 11.8 L76 60 l-11.8 4.2 L60 76 l-4.2-11.8 L44 60 l11.8-4.2z" fill="#F59E0B"/>
+      </svg>
+      <div>
+        <h2><span data-i18n="as.h2">Asistente AL</span> <span class="badge-ai" data-i18n="as.badge">Agente de IA</span></h2>
+        <p data-i18n="as.p">Agente de IA especializado en AL para Business Central: revisa código, propone extensiones a partir de una especificación, genera pruebas y documentación. Trabaja siempre bajo la supervisión de Ramiro; nada llega a producción sin revisión humana.</p>
+        <ul>
+          <li data-i18n="as.li1">Revisión de código AL: errores, buenas prácticas y rendimiento.</li>
+          <li data-i18n="as.li2">Primera versión de una extensión a partir de una especificación.</li>
+          <li data-i18n="as.li3">Pruebas automáticas y documentación técnica.</li>
+        </ul>
+        <p class="supervised" data-i18n="as.supervised"><strong>No es una persona:</strong> es una herramienta del equipo. Acelera el trabajo, pero cada cambio lo revisa Ramiro antes de llegar a tu Business Central.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="faq.kicker">Preguntas frecuentes</div>
+      <h2 data-i18n="faq.h2">Lo que suelen preguntarnos</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary data-i18n="q1">¿Qué es una extensión AL?</summary>
+        <p data-i18n="a1">AL es el lenguaje de Microsoft para ampliar Business Central. Una extensión añade tablas, páginas, informes o lógica de negocio sobre el estándar sin modificar la aplicación base, así que las actualizaciones de Microsoft siguen funcionando. Se despliega como extensión per-tenant, solo para tu empresa.</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">¿Se puede automatizar la entrada de pedidos en Business Central?</summary>
+        <p data-i18n="a2">Sí. Los pedidos que llegan por correo, en PDF, Excel o texto, se leen, se identifica al cliente y los artículos y el pedido queda preparado en Business Central para que una persona lo revise. Combinamos el Sales Order Agent de Microsoft con middleware propio cuando el estándar no basta: en un piloto real, el 97 % de las líneas de pedido entraron sin intervención manual.</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">¿Cuánto cuesta un piloto?</summary>
+        <p data-i18n="a3">El diagnóstico inicial es gratis. Después el piloto se presupuesta por fases, con importe cerrado antes de empezar. El desarrollo en Business Central se factura desde 40 € por hora, según la complejidad del proyecto.</p>
+      </details>
+      <details>
+        <summary data-i18n="q4">¿Trabajáis en remoto en toda España?</summary>
+        <p data-i18n="a4">Sí. Trabajamos en remoto con empresas de toda España, directamente sobre tu Business Central y tu Microsoft 365, y siempre empezando en un entorno sandbox.</p>
+      </details>
+      <details>
+        <summary data-i18n="q5">¿Qué son los agentes de Copilot en Business Central?</summary>
+        <p data-i18n="a5">Son agentes de IA que Microsoft incluye en Business Central, como el Sales Order Agent, que prepara pedidos de venta a partir de correos, o el Payables Agent, que registra facturas de proveedor. Los configuramos, los ajustamos a tus datos y, cuando no llegan, los completamos con desarrollo propio, siempre con una persona que valida.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="wrap">
+    <div class="cta on-dark">
+      <h2 data-i18n="cta.h2">¿Empezamos por el diagnóstico? Es gratis.</h2>
+      <p data-i18n="cta.p">Cuéntanos qué proceso de Business Central te quita más tiempo. En el diagnóstico verás qué se puede automatizar, cómo y con qué presupuesto.</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="mailto:ramiro.santamaria.alvarez@gmail.com?subject=Diagnóstico%20gratuito%20·%20Business%20Central" data-i18n="cta.btn">Pedir diagnóstico gratuito</a>
+        <a class="btn btn-ghost" href="/" data-i18n="cta.btn2">Ver consultoría de IA y procesos</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="Cauce IA, inicio">
+        <svg viewBox="0 0 88 64" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"><path d="M6 10 C30 10 30 32 54 32" stroke="#0F766E"/><path d="M6 32 L54 32" stroke="#0F766E"/><path d="M6 54 C30 54 30 32 54 32" stroke="#0F766E"/><path d="M54 32 L70 32" stroke="#B45309"/></g><circle cx="76" cy="32" r="7" fill="#B45309"/></svg>
+        <span class="wordmark">cauce <b>IA</b></span>
+      </a>
+    </div>
+    <div data-i18n="footer.tagline">Procesos que fluyen. IA con criterio.</div>
+    <div class="footer-links">
+      <a href="/" data-i18n="footer.home">Inicio</a>
+      <a href="/business-central">Business Central</a>
+      <a href="/equipo" data-i18n="footer.team">Equipo</a>
+      <a href="mailto:ramiro.santamaria.alvarez@gmail.com">ramiro.santamaria.alvarez@gmail.com</a>
+      <a href="/aviso-legal" data-i18n="footer.legal">Aviso legal</a>
+      <a href="/privacidad" data-i18n="footer.privacy">Privacidad</a>
+    </div>
+    <div class="legal-owner" data-i18n="footer.owner">© 2026 Cauce IA, nombre comercial de Ramiro Santamaría Álvarez.</div>
+  </div>
+</footer>
+
+<script src="/js/cauce-lang.js?v=20261124"></script>
+<script>
+(function(){
+  // The Spanish text lives in the HTML; only English needs a dictionary.
+  var es = { "page.title": document.title, "page.description": document.getElementById("page-description").content };
+  document.querySelectorAll("[data-i18n]").forEach(function (el) { es[el.getAttribute("data-i18n")] = el.innerHTML; });
+
+  var en = {
+    "page.title": "AL development and AI agents for Business Central | Cauce IA",
+    "page.description": "AL development, extensions and AI agents for Microsoft Dynamics 365 Business Central: order and invoice automation for SMEs across Spain. From €40/hour.",
+    "nav.what": "What we do",
+    "nav.cases": "Cases",
+    "nav.assistant": "AL Assistant",
+    "nav.faq": "FAQ",
+    "nav.home": "AI consulting",
+    "nav.team": "Team",
+    "hero.eyebrow": "Microsoft Dynamics 365 Business Central",
+    "hero.h1": "AL development and AI agents for <span class=\"accent\">Microsoft Dynamics 365 Business Central</span>",
+    "hero.lead": "Custom extensions, integrations and AI agents that put into the ERP the orders and invoices someone types in by hand today. Without touching the base application, and with a person validating before production.",
+    "hero.cta1": "Request a free diagnosis",
+    "hero.cta2": "See real cases",
+    "rate.from": "From",
+    "rate.amount": "€40 <span>/ hour</span>",
+    "rate.label": "Business Central development, depending on complexity",
+    "rate.li1": "Free initial diagnosis",
+    "rate.li2": "Fixed budget per phase, agreed before we start",
+    "rate.li3": "Sandbox first; production after your sign-off",
+    "rate.li4": "Documented code, handed over to your company",
+    "what.kicker": "What we do",
+    "what.h2": "Business Central shaped to your process",
+    "what.p": "From a small change on a page to an agent that processes orders on its own. Always with Microsoft's extension model, so updates keep working.",
+    "s1.h3": "AL extensions",
+    "s1.p": "Tables, pages, reports and business logic on top of the standard app, without touching the base application.",
+    "s2.h3": "Integrations with external APIs",
+    "s2.p": "Business Central connected to other applications and services, with data kept in sync instead of copied by hand.",
+    "s3.h3": "Order and invoice automation",
+    "s3.p": "Sales orders and supplier invoices that arrive by email and land in the ERP ready to review.",
+    "s4.h3": "Business Central Copilot agents",
+    "s4.p": "Sales Order Agent and Payables Agent set up and tuned to your data and the way you work.",
+    "s5.h3": "Custom middleware",
+    "s5.p": "When the standard app falls short: services that prepare and validate data before it reaches Business Central.",
+    "s6.h3": "Migration from Dynamics GP",
+    "s6.p": "Moving data and processes from Dynamics GP to Business Central, in phases and without stopping operations.",
+    "cases.kicker": "Real cases",
+    "cases.h2": "Already running in companies",
+    "cases.p": "Real Business Central projects. We don't name clients, for confidentiality.",
+    "c1.who": "Industrial company",
+    "c1.h3": "Email orders straight into the ERP",
+    "c1.p": "Orders arrived by email and were typed in line by line. Now the Business Central Sales Order Agent, with custom middleware, identifies the customer and the items and leaves the order ready to review.",
+    "c1.result": "In the pilot, <strong>97% of order lines go in with no manual intervention</strong>.",
+    "c2.who": "Multi-company group",
+    "c2.h3": "Supplier invoices",
+    "c2.p": "Reading the invoices that arrive by email and proposing how to post them in Business Central, in the right group company.",
+    "c2.result": "The accounting team <strong>only validates</strong>; no more typing.",
+    "c3.who": "International group",
+    "c3.h3": "Custom AL extensions",
+    "c3.p": "Custom workflows, automated integrations with external APIs and finance-module customisations.",
+    "c3.result": "Deployed as <strong>per-tenant extensions</strong>, without touching the base application.",
+    "how.kicker": "How we work",
+    "how.h2": "Safe for your ERP, from start to finish",
+    "h1.h3": "Sandbox first",
+    "h1.p": "Everything is built and tested in a Business Central sandbox with your test data, never directly in production.",
+    "h2.h3": "Human validation",
+    "h2.p": "Before anything goes to production, your team reviews and approves it. AI agents propose; a person decides.",
+    "h3.h3": "Documented code that is yours",
+    "h3.p": "The extension code is documented and handed over to your company. No hidden dependencies.",
+    "how.network": "<strong>Larger projects:</strong> for higher-volume projects we work with a network of trusted AL developers.",
+    "as.h2": "AL Assistant",
+    "as.badge": "AI agent",
+    "as.p": "An AI agent specialised in AL for Business Central: it reviews code, proposes extensions from a specification, and generates tests and documentation. It always works under Ramiro's supervision; nothing reaches production without human review.",
+    "as.li1": "AL code review: bugs, best practices and performance.",
+    "as.li2": "A first version of an extension from a specification.",
+    "as.li3": "Automated tests and technical documentation.",
+    "as.supervised": "<strong>It is not a person:</strong> it is a tool the team uses. It speeds up the work, but Ramiro reviews every change before it reaches your Business Central.",
+    "faq.kicker": "FAQ",
+    "faq.h2": "What people usually ask us",
+    "q1": "What is an AL extension?",
+    "a1": "AL is Microsoft's language for extending Business Central. An extension adds tables, pages, reports or business logic on top of the standard app without modifying the base application, so Microsoft's updates keep working. It is deployed as a per-tenant extension, just for your company.",
+    "q2": "Can order entry in Business Central be automated?",
+    "a2": "Yes. Orders that arrive by email, as PDF, Excel or plain text, are read, the customer and items are identified, and the order is left ready in Business Central for a person to review. We combine Microsoft's Sales Order Agent with custom middleware when the standard app isn't enough: in a real pilot, 97% of order lines went in with no manual intervention.",
+    "q3": "How much does a pilot cost?",
+    "a3": "The initial diagnosis is free. After that, the pilot is budgeted per phase, with a fixed amount agreed before we start. Business Central development is billed from €40 per hour, depending on the project's complexity.",
+    "q4": "Do you work remotely across Spain?",
+    "a4": "Yes. We work remotely with companies all over Spain, directly on your Business Central and Microsoft 365, always starting in a sandbox environment.",
+    "q5": "What are the Copilot agents in Business Central?",
+    "a5": "They are AI agents Microsoft includes in Business Central, such as the Sales Order Agent, which prepares sales orders from emails, or the Payables Agent, which posts supplier invoices. We set them up, tune them to your data and, when they fall short, complement them with custom development, always with a person validating.",
+    "cta.h2": "Shall we start with the diagnosis? It's free.",
+    "cta.p": "Tell us which Business Central process takes up most of your time. In the diagnosis you'll see what can be automated, how, and at what budget.",
+    "cta.btn": "Request a free diagnosis",
+    "cta.btn2": "See AI and process consulting",
+    "footer.tagline": "Processes that flow. AI with judgement.",
+    "footer.home": "Home",
+    "footer.team": "Team",
+    "footer.legal": "Legal notice",
+    "footer.privacy": "Privacy",
+    "footer.owner": "© 2026 Cauce IA, trade name of Ramiro Santamaría Álvarez."
+  };
+
+  CauceLang.init({ es: es, en: en });
+})();
+</script>
+
+</body>
+</html>

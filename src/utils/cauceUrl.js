@@ -7,7 +7,7 @@ export function cauceUrl(path = "/") {
   return onLegacyHost ? `https://cauce-ia.es${path}` : path;
 }
 
-// Data links that point to the Cauce IA landing ("/" or "/#section") go through cauceUrl.
+// Data links that point to the Cauce IA pages ("/", "/#section", "/business-central") go through cauceUrl.
 export function resolveCauceLink(url) {
-  return typeof url === "string" && (url === "/" || url.startsWith("/#")) ? cauceUrl(url) : url;
+  return typeof url === "string" && (url === "/" || url.startsWith("/#") || url.startsWith("/business-central")) ? cauceUrl(url) : url;
 }

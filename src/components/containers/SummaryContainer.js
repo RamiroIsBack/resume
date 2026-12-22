@@ -25,6 +25,7 @@ function SummaryContainer() {
   const picCopy = copyList.find(item => item.nombre === "summaryPic") || {};
   const urlPic = picCopy.bio ? picCopy.urlPic : "";
   const bio = localize(picCopy, "bio", lang);
+  const photoAlt = `${profile.name}, ${localize(profile, "jobTitle", lang)} ${localize(profile, "jobTitle2", lang)}`;
   const tablet = screenSize === "tablet" || screenSize === "mobile";
   const photoClass = profile.portraitOrientation === "portrait" ? "summary__photo summary__photo--portrait" : "summary__photo";
   const photoW = picCopy.width || 1500;
@@ -45,7 +46,7 @@ function SummaryContainer() {
                 </div>
               </div>
               <div>
-                <img className={photoClass} src={urlPic} alt={profile.name} width={photoW} height={photoH} decoding="async" onLoad={handleImageLoaded} onError={handleImageErrored} />
+                <img className={photoClass} src={urlPic} alt={photoAlt} width={photoW} height={photoH} decoding="async" onLoad={handleImageLoaded} onError={handleImageErrored} />
               </div>
             </div>
           </div>
@@ -56,7 +57,7 @@ function SummaryContainer() {
               <h2 className="head__line">{t.aboutMeMobile}</h2>
               <h2 className="contact__button" onClick={handleClick}>{t.contactInfo}</h2>
               <div className="summary__photo__container">
-                <img className={photoClass} src={urlPic} alt={profile.name} width={photoW} height={photoH} decoding="async" onLoad={handleImageLoaded} onError={handleImageErrored} />
+                <img className={photoClass} src={urlPic} alt={photoAlt} width={photoW} height={photoH} decoding="async" onLoad={handleImageLoaded} onError={handleImageErrored} />
               </div>
             </div>
             <div className="summary__copy">

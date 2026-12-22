@@ -60,6 +60,9 @@ export const servicesList = [
     bio_es: "AL es el lenguaje de Microsoft para extender y personalizar Dynamics 365 Business Central — la plataforma ERP usada por cientos de miles de empresas en todo el mundo.\nCon AL construyo extensiones que añaden nuevas tablas, páginas, informes y lógica de negocio sobre el ERP estándar, adaptándolo a los procesos de cada cliente sin tocar el código base.\nLos despliegues se realizan mediante el modelo de extensiones (per-tenant o AppSource), manteniendo las actualizaciones limpias y la aplicación base intacta.\nLos proyectos actuales incluyen flujos de trabajo personalizados, integraciones automatizadas con APIs externas y personalizaciones del módulo financiero para clientes multinacionales.",
     percentage: 70,
     urlPic: "/images/cv/skill-business-central.svg",
+    ctaLabel: "AL development and AI agents for Business Central →",
+    ctaLabel_es: "Desarrollo AL y agentes de IA para Business Central →",
+    ctaLink: "/business-central",
   },
   {
     nombre: "ReactJs",

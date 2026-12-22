@@ -7,6 +7,7 @@ const cauceRoutes = {
   '/': '/digitalizacion.html',
   '/equipo': '/index.html',
   '/equipo/caye': '/equipo-caye.html',
+  '/business-central': '/business-central.html',
   '/aviso-legal': '/aviso-legal.html',
   '/privacidad': '/privacidad.html',
 }
@@ -42,6 +43,7 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         equipoCaye: resolve(__dirname, 'equipo-caye.html'),
         digitalizacion: resolve(__dirname, 'digitalizacion.html'),
+        businessCentral: resolve(__dirname, 'business-central.html'),
         avisoLegal: resolve(__dirname, 'aviso-legal.html'),
         privacidad: resolve(__dirname, 'privacidad.html'),
       },

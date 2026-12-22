@@ -70,7 +70,9 @@ function BrandStrip({ lang, setLang, t }) {
   );
 }
 
-// "Team: Ramiro · Caye" — jumps between the team pages; the current one is not a link.
+// "Team: Ramiro · Caye · AL Assistant" — jumps between the team pages; the current one is not a link.
+// The AL Assistant is an AI agent, not a person: it links to its section on /business-central and always
+// carries a visible "AI agent" badge.
 function TeamSwitcher({ t }) {
   const current = currentPersonId();
   return (
@@ -84,6 +86,15 @@ function TeamSwitcher({ t }) {
             : <a className="team__switcher__item" href={cauceUrl(person.path)}>{person.label}</a>}
         </React.Fragment>
       ))}
+      <span className="team__switcher__sep" aria-hidden="true">·</span>
+      <a className="team__switcher__item team__switcher__item--agent" href={cauceUrl("/business-central#asistente-al")}>
+        <span className="team__switcher__long">{t.alAssistant}</span>
+        <span className="team__switcher__short">{t.alAssistantShort}</span>
+        <span className="team__switcher__badge" title={t.aiAgent}>
+          <span className="team__switcher__long">{t.aiAgent}</span>
+          <span className="team__switcher__short">{t.aiAgentShort}</span>
+        </span>
+      </a>
     </nav>
   );
 }

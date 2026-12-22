@@ -3,17 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title id="page-title">Cauce IA · Procesos que fluyen. IA con criterio.</title>
-<meta id="page-description" name="description" content="Cauce IA: consultoría de procesos y agentes de IA para empresas. Primero el proceso, luego la herramienta. Diagnóstico inicial gratis y tarifa única de 40 €/hora.">
+<title id="page-title">Consultoría de IA y automatización de procesos para empresas | Cauce IA</title>
+<meta id="page-description" name="description" content="Consultoría de IA y automatización de procesos para pymes en España: agentes de IA, desarrollo en Business Central y diagnóstico gratis. Desde 40 €/hora.">
 <link rel="canonical" href="https://cauce-ia.es/">
+<link rel="alternate" hreflang="es" href="https://cauce-ia.es/">
+<link rel="alternate" hreflang="x-default" href="https://cauce-ia.es/">
 <link rel="icon" type="image/svg+xml" href="/brand/cauce-ia-simbolo.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png">
 <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png">
 <meta name="theme-color" content="#134E4A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cauce IA">
-<meta property="og:title" content="Cauce IA · Procesos que fluyen. IA con criterio.">
-<meta property="og:description" content="Consultoría de procesos y agentes de IA para empresas. Diagnóstico inicial gratis.">
+<meta property="og:title" content="Consultoría de IA y automatización de procesos para empresas | Cauce IA">
+<meta property="og:description" content="Consultoría de IA y automatización de procesos para pymes en España. Agentes de IA y Business Central. Diagnóstico inicial gratis.">
 <meta property="og:url" content="https://cauce-ia.es/">
 <meta property="og:image" content="https://cauce-ia.es/brand/og-cauce-ia.png">
 <meta property="og:image:width" content="1200">
@@ -27,13 +29,23 @@
   "@type": "ProfessionalService",
   "name": "Cauce IA",
   "slogan": "Procesos que fluyen. IA con criterio.",
-  "description": "Consultoría de procesos y agentes de IA para empresas: diagnóstico, rediseño de procesos, selección de herramientas e implantación acompañada.",
+  "description": "Consultoría de IA y automatización de procesos para pymes en España: diagnóstico, rediseño de procesos, agentes de IA, desarrollo en Microsoft Dynamics 365 Business Central e implantación acompañada.",
+  "serviceType": ["Consultoría de IA", "Automatización de procesos", "Agentes de IA", "Desarrollo AL para Business Central"],
+  "knowsAbout": ["Inteligencia artificial", "Agentes de IA", "Automatización de procesos", "Microsoft Dynamics 365 Business Central", "AL (lenguaje de programación)", "Microsoft 365", "Copilot Studio", "Azure OpenAI"],
   "url": "https://cauce-ia.es/",
   "logo": "https://cauce-ia.es/brand/cauce-ia-simbolo.svg",
   "image": "https://cauce-ia.es/brand/og-cauce-ia.png",
   "email": "ramiro.santamaria.alvarez@gmail.com",
-  "priceRange": "40 €/h",
-  "areaServed": "ES",
+  "priceRange": "desde 40 €/h",
+  "areaServed": { "@type": "Country", "name": "España" },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios de Cauce IA",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Consultoría de procesos y agentes de IA", "url": "https://cauce-ia.es/" }, "priceSpecification": { "@type": "UnitPriceSpecification", "price": 40, "priceCurrency": "EUR", "unitText": "HOUR" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Desarrollo AL y agentes de IA para Business Central", "url": "https://cauce-ia.es/business-central" }, "priceSpecification": { "@type": "UnitPriceSpecification", "minPrice": 40, "priceCurrency": "EUR", "unitText": "HOUR" } }
+    ]
+  },
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Alcalá de Henares",
@@ -82,6 +94,7 @@
   .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-light);}
   h1{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:0 0 20px;letter-spacing:-1px;font-weight:600;}
   h1 .accent{color:var(--brand-light);}
+  .hero-sub{font-family:var(--font-display);font-size:clamp(17px,2vw,21px);font-weight:500;color:var(--on-brand);margin:-6px 0 16px;line-height:1.35;}
   .hero p.lead{font-size:17px;color:var(--on-brand-muted);max-width:520px;margin:0 0 30px;}
   .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
   .hero-rate{border:1px solid rgba(255,255,255,0.22);border-radius:var(--r-lg);padding:26px;}
@@ -227,7 +240,7 @@
   .who-head .kicker{text-transform:uppercase;font-size:12.5px;font-weight:600;letter-spacing:1.2px;color:var(--brand);margin-bottom:8px;}
   .who-head h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 12px;font-weight:600;letter-spacing:-0.3px;}
   .who-head p{color:var(--ink-muted);font-size:16px;margin:0;}
-  .who-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:900px;margin:0 auto;}
+  .who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1080px;margin:0 auto;}
   .who-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:28px 24px;display:flex;flex-direction:column;align-items:center;text-align:center;}
   .who-card img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:1px solid var(--border);margin-bottom:16px;}
   .who-card img.ramiro{object-position:64% 32%;}
@@ -235,6 +248,14 @@
   .who-card .role{color:var(--brand);font-weight:600;font-size:14.5px;margin:0 0 12px;}
   .who-card p{color:var(--ink-muted);font-size:15.5px;margin:0 0 20px;}
   .who-card .btn{margin-top:auto;}
+  .who-card .agent-avatar{width:140px;height:140px;margin-bottom:16px;}
+  .who-card h3.with-badge{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;}
+  .badge-ai{
+    font-family:var(--font-sans);font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-tint);
+    border:1px solid #FCD34D;border-radius:999px;padding:3px 10px;text-transform:uppercase;letter-spacing:0.6px;white-space:nowrap;
+  }
+  .agents-bc{margin-top:20px;text-align:center;font-size:15px;color:var(--on-brand-muted);}
+  .agents-bc a{color:var(--brand-light);font-weight:600;}
 
   /* CTA FINAL */
   .cta{
@@ -250,6 +271,7 @@
     .pricing-grid{grid-template-columns:1fr;}
     .principles{grid-template-columns:repeat(2,1fr);}
     .agent-grid{grid-template-columns:1fr;}
+    .who-grid{grid-template-columns:1fr;max-width:520px;}
   }
   @media (max-width:600px){
     .hero{padding:56px 0 52px;}
@@ -257,7 +279,6 @@
     .principles{grid-template-columns:1fr;}
     .agents-cta{padding:22px 20px;}
     .cta{padding:40px 22px;}
-    .who-grid{grid-template-columns:1fr;}
     table{font-size:13px;}
     thead th,tbody td,tfoot td{padding-left:10px;padding-right:10px;}
     td.num s.old{display:block;}
@@ -278,6 +299,7 @@
       <a href="#servicio" data-i18n="nav.service">Servicio</a>
       <a href="#fases" data-i18n="nav.phases">Fases</a>
       <a href="#agentes" data-i18n="nav.agents">Agentes IA</a>
+      <a href="/business-central">Business Central</a>
       <a href="#precios" data-i18n="nav.pricing">Tarifas</a>
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
     </nav>
@@ -297,6 +319,7 @@
     <div>
       <span class="eyebrow"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.eyebrow">Cauce IA · Procesos y agentes de IA</span></span>
       <h1 data-i18n="hero.h1">Procesos que fluyen. <span class="accent">IA con criterio.</span></h1>
+      <p class="hero-sub" data-i18n="hero.sub">Consultoría de IA y automatización de procesos para pymes en España</p>
       <p class="lead" data-i18n="hero.lead">Primero entendemos cómo trabaja tu empresa y rediseñamos el proceso; después ponemos la tecnología, incluida la IA, donde de verdad aporta. Digitalizar un proceso ineficiente solo hace que la ineficiencia vaya más rápido.</p>
       <div class="hero-actions">
         <a class="btn btn-accent" href="mailto:ramiro.santamaria.alvarez@gmail.com?subject=Diagnóstico%20gratuito%20·%20Cauce%20IA" data-i18n="hero.cta1">Pedir diagnóstico gratuito</a>
@@ -305,7 +328,7 @@
     </div>
     <div class="hero-rate">
       <div class="num" data-i18n="rate.amount">40 € <span>/ hora</span></div>
-      <div class="label" data-i18n="rate.label">Tarifa única, sin letra pequeña</div>
+      <div class="label" data-i18n="rate.label">Consultoría y automatización, sin letra pequeña</div>
       <ul>
         <li><span class="tick" aria-hidden="true">✓</span> <span data-i18n="rate.li0">Diagnóstico inicial gratis</span></li>
         <li><span class="tick" aria-hidden="true">✓</span> <span data-i18n="rate.li1">Se factura solo el tiempo dedicado, fase a fase</span></li>
@@ -432,6 +455,7 @@
         <div><span class="lbl" data-i18n="lbl.problem">El problema</span><p data-i18n="ag1.problem">Los pedidos llegan por correo en PDF o Excel y alguien los vuelve a teclear en el ERP, línea a línea.</p></div>
         <div><span class="lbl" data-i18n="lbl.what">Qué hace</span><p data-i18n="ag1.what">Identifica al cliente, traduce sus códigos a los del ERP, detecta pedidos duplicados y deja la oferta preparada en Business Central. Ventas solo decide lo dudoso, desde una web o desde Teams.</p></div>
         <div class="result"><span class="lbl" data-i18n="lbl.result">Resultado real</span><span data-i18n="ag1.result"><strong>97 % de las líneas con código automático</strong> en 31 pedidos reales, en menos de 1 minuto desde que llega el correo.</span></div>
+        <a class="btn btn-outline" href="/business-central" data-i18n="ag1.bc" style="align-self:flex-start;padding:9px 16px;font-size:14px;">Más sobre Business Central →</a>
         <div class="chips"><span class="chip">Business Central Sales Order Agent</span><span class="chip">Microsoft Graph</span><span class="chip">Azure Functions</span><span class="chip">React</span></div>
       </div>
       <div class="agent-card">
@@ -465,6 +489,7 @@
       <p data-i18n="agentes.cta.p">Cada agente empieza con el <strong>diagnóstico gratuito</strong>; después, piloto a 40 €/h con presupuesto cerrado por fases.</p>
       <a class="btn btn-light" href="mailto:ramiro.santamaria.alvarez@gmail.com?subject=Piloto%20de%20agente%20de%20IA%20·%20Cauce%20IA" data-i18n="agentes.cta.btn">Quiero un piloto</a>
     </div>
+    <p class="agents-bc" data-i18n="agentes.bc">¿Trabajas con Microsoft Dynamics 365 Business Central? Mira el <a href="/business-central">desarrollo AL y los agentes de IA para Business Central</a>.</p>
   </div>
 </section>
 
@@ -473,7 +498,7 @@
     <div class="section-head">
       <div class="kicker" data-i18n="precios.kicker">Inversión</div>
       <h2 data-i18n="precios.h2">Tarifas claras, sin sorpresas</h2>
-      <p data-i18n="precios.p">Todo se factura a 40 €/hora y el diagnóstico inicial es gratis. La tabla muestra el rango orientativo para una PYME pequeña/mediana (5–30 empleados).</p>
+      <p data-i18n="precios.p">La consultoría y la automatización se facturan a 40 €/hora; el desarrollo en <a href="/business-central">Business Central</a>, desde 40 €/hora. El diagnóstico inicial es gratis. La tabla muestra el rango orientativo para una PYME pequeña/mediana (5–30 empleados).</p>
     </div>
 
     <div class="pricing-grid">
@@ -513,22 +538,29 @@
     <div class="who-head">
       <div class="kicker" data-i18n="who.kicker">El equipo</div>
       <h2 data-i18n="who.h2">Dos perfiles que se complementan</h2>
-      <p data-i18n="who.p">Procesos e IA por un lado, ingeniería de software por otro. En cada proyecto hablas directamente con quien lo construye.</p>
+      <p data-i18n="who.p">Procesos e IA por un lado, ingeniería de software por otro, y un agente de IA que trabaja bajo nuestra supervisión. En cada proyecto hablas directamente con quien lo construye.</p>
     </div>
     <div class="who-grid">
       <article class="who-card">
-        <img class="ramiro" src="/images/ramiro.jpg" alt="Ramiro Santamaría" width="140" height="140" loading="lazy">
+        <img class="ramiro" src="/images/ramiro.jpg" alt="Ramiro Santamaría, consultor de IA y automatización en Cauce IA" width="140" height="140" loading="lazy">
         <h3>Ramiro Santamaría</h3>
         <div class="role" data-i18n="who.ramiro.role">IA, automatización y gobierno del dato</div>
         <p data-i18n="who.ramiro.p">Desarrollador full-stack con años en operaciones IT, integraciones con ERP y, ahora, agentes de IA que trabajan con las personas, no en su lugar.</p>
         <a class="btn btn-outline" href="/equipo" data-i18n="who.ramiro.btn">Conoce a Ramiro →</a>
       </article>
       <article class="who-card">
-        <img src="/images/caye.webp" alt="Caye Ruiz" width="140" height="140" loading="lazy">
+        <img src="/images/caye.webp" alt="Caye Ruiz, ingeniero de software en Cauce IA" width="140" height="140" loading="lazy">
         <h3>Caye Ruiz</h3>
         <div class="role" data-i18n="who.caye.role">Software e ingeniería con IA · Android</div>
         <p data-i18n="who.caye.p">Unos 20 años construyendo software en España, Suiza y Finlandia. Arquitectura Android, calidad de código y flujos de trabajo asistidos por IA.</p>
         <a class="btn btn-outline" href="/equipo/caye" data-i18n="who.caye.btn">Conoce a Caye →</a>
+      </article>
+      <article class="who-card">
+        <svg class="agent-avatar" viewBox="0 0 120 120" role="img" aria-label="Icono del Asistente AL, agente de IA"><rect x="4" y="4" width="112" height="112" rx="28" fill="#134E4A"/><path d="M44 42 L26 60 L44 78" fill="none" stroke="#2DD4BF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M76 42 L94 60 L76 78" fill="none" stroke="#2DD4BF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M60 44 l4.2 11.8 L76 60 l-11.8 4.2 L60 76 l-4.2-11.8 L44 60 l11.8-4.2z" fill="#F59E0B"/></svg>
+        <h3 class="with-badge"><span data-i18n="who.al.name">Asistente AL</span> <span class="badge-ai" data-i18n="who.al.badge">Agente de IA</span></h3>
+        <div class="role" data-i18n="who.al.role">Desarrollo AL para Business Central</div>
+        <p data-i18n="who.al.p">Agente de IA especializado en AL para Business Central: revisa código, propone extensiones a partir de una especificación, genera pruebas y documentación. Trabaja siempre bajo la supervisión de Ramiro; nada llega a producción sin revisión humana.</p>
+        <a class="btn btn-outline" href="/business-central#asistente-al" data-i18n="who.al.btn">Ver el Asistente AL →</a>
       </article>
     </div>
   </div>
@@ -554,6 +586,7 @@
     </div>
     <div data-i18n="footer.tagline">Procesos que fluyen. IA con criterio.</div>
     <div class="footer-links">
+      <a href="/business-central">Business Central</a>
       <a href="/equipo" data-i18n="footer.team">Equipo</a>
       <a href="mailto:ramiro.santamaria.alvarez@gmail.com">ramiro.santamaria.alvarez@gmail.com</a>
       <a href="/aviso-legal" data-i18n="footer.legal">Aviso legal</a>
@@ -568,8 +601,8 @@
 (function(){
   var translations = {
     es: {
-      "page.title": "Cauce IA · Procesos que fluyen. IA con criterio.",
-      "page.description": "Cauce IA: consultoría de procesos y agentes de IA para empresas. Primero el proceso, luego la herramienta. Diagnóstico inicial gratis y tarifa única de 40 €/hora.",
+      "page.title": "Consultoría de IA y automatización de procesos para empresas | Cauce IA",
+      "page.description": "Consultoría de IA y automatización de procesos para pymes en España: agentes de IA, desarrollo en Business Central y diagnóstico gratis. Desde 40 €/hora.",
       "nav.service": "Servicio",
       "nav.phases": "Fases",
       "nav.agents": "Agentes IA",
@@ -578,11 +611,12 @@
       "nav.team": "Equipo",
       "hero.eyebrow": "Cauce IA · Procesos y agentes de IA",
       "hero.h1": "Procesos que fluyen. <span class=\"accent\">IA con criterio.</span>",
+      "hero.sub": "Consultoría de IA y automatización de procesos para pymes en España",
       "hero.lead": "Primero entendemos cómo trabaja tu empresa y rediseñamos el proceso; después ponemos la tecnología, incluida la IA, donde de verdad aporta. Digitalizar un proceso ineficiente solo hace que la ineficiencia vaya más rápido.",
       "hero.cta1": "Pedir diagnóstico gratuito",
       "hero.cta2": "Ver cómo funciona",
       "rate.amount": "40 € <span>/ hora</span>",
-      "rate.label": "Tarifa única, sin letra pequeña",
+      "rate.label": "Consultoría y automatización, sin letra pequeña",
       "rate.li0": "Diagnóstico inicial gratis",
       "rate.li1": "Se factura solo el tiempo dedicado, fase a fase",
       "rate.li3": "Formación incluida en las herramientas implantadas",
@@ -654,9 +688,11 @@
       "ag5.what": "Alta guiada de equipos nuevos y agentes que publican en Teams el estado de seguridad, parches y tickets.",
       "agentes.cta.p": "Cada agente empieza con el <strong>diagnóstico gratuito</strong>; después, piloto a 40 €/h con presupuesto cerrado por fases.",
       "agentes.cta.btn": "Quiero un piloto",
+      "agentes.bc": "¿Trabajas con Microsoft Dynamics 365 Business Central? Mira el <a href=\"/business-central\">desarrollo AL y los agentes de IA para Business Central</a>.",
+      "ag1.bc": "Más sobre Business Central →",
       "precios.kicker": "Inversión",
       "precios.h2": "Tarifas claras, sin sorpresas",
-      "precios.p": "Todo se factura a 40 €/hora y el diagnóstico inicial es gratis. La tabla muestra el rango orientativo para una PYME pequeña/mediana (5–30 empleados).",
+      "precios.p": "La consultoría y la automatización se facturan a 40 €/hora; el desarrollo en <a href=\"/business-central\">Business Central</a>, desde 40 €/hora. El diagnóstico inicial es gratis. La tabla muestra el rango orientativo para una PYME pequeña/mediana (5–30 empleados).",
       "table.h1": "Fase",
       "table.h2": "Horas",
       "table.h3": "Importe",
@@ -680,13 +716,18 @@
       "contacto.btn": "Pedir diagnóstico gratuito",
       "who.kicker": "El equipo",
       "who.h2": "Dos perfiles que se complementan",
-      "who.p": "Procesos e IA por un lado, ingeniería de software por otro. En cada proyecto hablas directamente con quien lo construye.",
+      "who.p": "Procesos e IA por un lado, ingeniería de software por otro, y un agente de IA que trabaja bajo nuestra supervisión. En cada proyecto hablas directamente con quien lo construye.",
       "who.ramiro.role": "IA, automatización y gobierno del dato",
       "who.ramiro.p": "Desarrollador full-stack con años en operaciones IT, integraciones con ERP y, ahora, agentes de IA que trabajan con las personas, no en su lugar.",
       "who.ramiro.btn": "Conoce a Ramiro →",
       "who.caye.role": "Software e ingeniería con IA · Android",
       "who.caye.p": "Unos 20 años construyendo software en España, Suiza y Finlandia. Arquitectura Android, calidad de código y flujos de trabajo asistidos por IA.",
       "who.caye.btn": "Conoce a Caye →",
+      "who.al.name": "Asistente AL",
+      "who.al.badge": "Agente de IA",
+      "who.al.role": "Desarrollo AL para Business Central",
+      "who.al.p": "Agente de IA especializado en AL para Business Central: revisa código, propone extensiones a partir de una especificación, genera pruebas y documentación. Trabaja siempre bajo la supervisión de Ramiro; nada llega a producción sin revisión humana.",
+      "who.al.btn": "Ver el Asistente AL →",
       "footer.tagline": "Procesos que fluyen. IA con criterio.",
       "footer.team": "Equipo",
       "footer.legal": "Aviso legal",
@@ -694,8 +735,8 @@
       "footer.owner": "© 2026 Cauce IA, nombre comercial de Ramiro Santamaría Álvarez."
     },
     en: {
-      "page.title": "Cauce IA · Processes that flow. AI with judgement.",
-      "page.description": "Cauce IA: process consulting and AI agents for businesses. Process first, tools second. Free initial diagnosis and a flat rate of €40/hour.",
+      "page.title": "AI consulting and process automation for businesses | Cauce IA",
+      "page.description": "AI consulting and process automation for SMEs in Spain: AI agents, Business Central development and a free diagnosis. From €40/hour.",
       "nav.service": "Service",
       "nav.phases": "Phases",
       "nav.agents": "AI agents",
@@ -704,11 +745,12 @@
       "nav.team": "Team",
       "hero.eyebrow": "Cauce IA · Processes and AI agents",
       "hero.h1": "Processes that flow. <span class=\"accent\">AI with judgement.</span>",
+      "hero.sub": "AI consulting and process automation for SMEs in Spain",
       "hero.lead": "First we understand how your business works and redesign the process; then we put technology, AI included, where it really adds value. Digitalizing an inefficient process only makes the inefficiency move faster.",
       "hero.cta1": "Request a free diagnosis",
       "hero.cta2": "See how it works",
       "rate.amount": "€40 <span>/ hour</span>",
-      "rate.label": "Flat rate, no fine print",
+      "rate.label": "Consulting and automation, no fine print",
       "rate.li0": "Free initial diagnosis",
       "rate.li1": "Billed only for time actually spent, phase by phase",
       "rate.li3": "Training included on every tool rolled out",
@@ -780,9 +822,11 @@
       "ag5.what": "Guided onboarding of new devices, and agents that post security status, patches, and tickets to Teams.",
       "agentes.cta.p": "Every agent starts with the <strong>free diagnosis</strong>; then a pilot at €40/h with a fixed, phase-by-phase budget.",
       "agentes.cta.btn": "I want a pilot",
+      "agentes.bc": "Do you use Microsoft Dynamics 365 Business Central? See our <a href=\"/business-central\">AL development and AI agents for Business Central</a>.",
+      "ag1.bc": "More on Business Central →",
       "precios.kicker": "Investment",
       "precios.h2": "Clear pricing, no surprises",
-      "precios.p": "Everything is billed at €40/hour, and the initial diagnosis is free. The table shows the ballpark range for a small/medium business (5–30 employees).",
+      "precios.p": "Consulting and automation are billed at €40/hour; <a href=\"/business-central\">Business Central</a> development from €40/hour. The initial diagnosis is free. The table shows the ballpark range for a small/medium business (5–30 employees).",
       "table.h1": "Phase",
       "table.h2": "Hours",
       "table.h3": "Amount",
@@ -806,13 +850,18 @@
       "contacto.btn": "Request a free diagnosis",
       "who.kicker": "The team",
       "who.h2": "Two profiles that complement each other",
-      "who.p": "Processes and AI on one side, software engineering on the other. On every project you talk directly to the people who build it.",
+      "who.p": "Processes and AI on one side, software engineering on the other, and an AI agent that works under our supervision. On every project you talk directly to the people who build it.",
       "who.ramiro.role": "AI, automation and data governance",
       "who.ramiro.p": "Full-stack developer with years in IT operations, ERP integrations and, now, AI agents that work with people, not instead of them.",
       "who.ramiro.btn": "Meet Ramiro →",
       "who.caye.role": "Software engineering with AI · Android",
       "who.caye.p": "Around 20 years building software in Spain, Switzerland and Finland. Android architecture, code quality and AI-assisted workflows.",
       "who.caye.btn": "Meet Caye →",
+      "who.al.name": "AL Assistant",
+      "who.al.badge": "AI agent",
+      "who.al.role": "AL development for Business Central",
+      "who.al.p": "An AI agent specialised in AL for Business Central: it reviews code, proposes extensions from a specification, and generates tests and documentation. It always works under Ramiro's supervision; nothing reaches production without human review.",
+      "who.al.btn": "See the AL Assistant →",
       "footer.tagline": "Processes that flow. AI with judgement.",
       "footer.team": "Team",
       "footer.legal": "Legal notice",

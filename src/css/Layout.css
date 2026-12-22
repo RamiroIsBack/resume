@@ -73,7 +73,31 @@ a.team__switcher__item:hover {
 @media screen and (max-width: 560px) {
   .team__switcher__label { display: none; }
 }
-@media screen and (max-width: 370px) {
+.team__switcher__item--agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.team__switcher__badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #78350f;
+  background: #fef3c7;
+  border-radius: 999px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+.team__switcher__short { display: none; }
+.brand__strip__text { white-space: nowrap; }
+@media screen and (max-width: 560px) {
+  .team__switcher__long { display: none; }
+  .team__switcher__short { display: inline; }
+  .team__switcher { gap: 2px; }
+  .team__switcher__sep { display: none; }
+}
+@media screen and (max-width: 400px) {
   .brand__strip__text { display: none; }
 }
 

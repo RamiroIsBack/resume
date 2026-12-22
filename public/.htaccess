@@ -3,6 +3,7 @@
 #   cauce-ia.es/              -> digitalizacion.html (portada de Cauce IA)
 #   cauce-ia.es/equipo        -> index.html (app React del CV)
 #   cauce-ia.es/equipo/caye   -> equipo-caye.html (misma app, página de Caye)
+#   cauce-ia.es/business-central -> business-central.html (servicio Business Central)
 #   cauce-ia.es/aviso-legal, /privacidad -> páginas legales
 #   cauce-ia.com y ramirosantamaria.com -> 301 a cauce-ia.es (ver abajo)
 # Las reglas de dominio casan solo con el dominio exacto y su www: los subdominios
@@ -57,6 +58,9 @@ RewriteRule ^$ digitalizacion.html [L]
 # Páginas del equipo (misma app React; cada HTML dice de quién es la página)
 RewriteRule ^equipo/?$ index.html [L]
 RewriteRule ^equipo/caye/?$ equipo-caye.html [L]
+
+# Página de servicio de Business Central
+RewriteRule ^business-central/?$ business-central.html [L]
 
 # URLs limpias de las páginas legales
 RewriteRule ^(aviso-legal|privacidad)/?$ $1.html [L]
