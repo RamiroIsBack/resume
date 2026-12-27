@@ -64,7 +64,8 @@
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/cauce.css?v=20261222">
+<link rel="stylesheet" href="/css/cauce.css?v=20261227">
+<script defer src="/js/cauce-site.js?v=20261227"></script>
 <style>
   .blog-hero{background:var(--brand-deep);color:var(--on-brand);padding:64px 0 56px;}
   .blog-hero .wrap{max-width:820px;}
@@ -111,8 +112,15 @@
       <span class="wordmark">cauce <b>IA</b></span>
     </a>
     <nav class="links">
-      <a href="/">Consultoría IA</a>
-      <a href="/business-central">Business Central</a>
+      <div class="nav-drop">
+        <button type="button" aria-haspopup="true">Servicios</button>
+        <div class="nav-drop-menu"><div class="inner">
+          <a href="/">Consultoría de procesos e IA</a>
+          <a href="/agentes-ia">Agentes de IA</a>
+          <a href="/business-central">Business Central</a>
+          <a href="/gestion-documental-iso">Gestión documental ISO</a>
+        </div></div>
+      </div>
       <a href="/blog">Blog</a>
       <a href="/#contacto">Contacto</a>
     </nav>
@@ -194,7 +202,9 @@
     <div>Procesos que fluyen. IA con criterio.</div>
     <div class="footer-links">
       <a href="/">Inicio</a>
+      <a href="/agentes-ia">Agentes de IA</a>
       <a href="/business-central">Business Central</a>
+      <a href="/gestion-documental-iso">Gestión documental ISO</a>
       <a href="/blog">Blog</a>
       <a href="/equipo">Equipo</a>
       <a href="mailto:ramiro.santamaria.alvarez@gmail.com">ramiro.santamaria.alvarez@gmail.com</a>

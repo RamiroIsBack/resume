@@ -86,129 +86,9 @@
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/cauce.css?v=20261222">
-<style>
-  /* HERO */
-  .hero{background:var(--brand-deep);color:var(--on-brand);padding:80px 0 72px;}
-  .hero .wrap{display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;align-items:center;}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    border:1px solid rgba(255,255,255,0.3);border-radius:999px;
-    color:var(--on-brand-muted);font-size:13px;font-weight:500;letter-spacing:0.2px;
-    padding:5px 14px;margin-bottom:22px;
-  }
-  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-light);}
-  h1{font-size:clamp(30px,4.4vw,48px);line-height:1.1;margin:0 0 20px;letter-spacing:-0.8px;font-weight:600;}
-  h1 .accent{color:var(--brand-light);}
-  .hero p.lead{font-size:17px;color:var(--on-brand-muted);max-width:560px;margin:0 0 30px;}
-  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
-  .hero-rate{border:1px solid rgba(255,255,255,0.22);border-radius:var(--r-lg);padding:26px;}
-  .hero-rate .from{font-size:14px;color:var(--on-brand-muted);font-weight:500;}
-  .hero-rate .num{font-family:var(--font-display);font-size:44px;font-weight:600;letter-spacing:-1px;line-height:1.1;}
-  .hero-rate .num span{font-family:var(--font-sans);font-size:17px;font-weight:500;color:var(--on-brand-muted);}
-  .hero-rate .label{font-size:13.5px;color:var(--on-brand-muted);margin-top:4px;}
-  .hero-rate ul{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;}
-  .hero-rate li{display:flex;gap:10px;font-size:14.5px;align-items:flex-start;}
-  .hero-rate li .tick{color:var(--brand-light);font-weight:700;}
-
-  /* SECCIONES */
-  section{padding:76px 0;}
-  .section-head{max-width:680px;margin:0 auto 44px;text-align:center;}
-  .section-head .kicker{text-transform:uppercase;font-size:12.5px;font-weight:600;letter-spacing:1.2px;color:var(--brand);margin-bottom:10px;}
-  .section-head h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 14px;letter-spacing:-0.5px;font-weight:600;}
-  .section-head p{color:var(--ink-muted);font-size:16px;margin:0;}
-
-  /* QUÉ HACEMOS */
-  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .service-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px 24px;}
-  .service-card .icon{
-    width:40px;height:40px;border-radius:var(--r-md);background:var(--brand-tint);color:var(--brand-deep);
-    display:flex;align-items:center;justify-content:center;margin-bottom:14px;
-  }
-  .service-card h3{font-size:18px;font-weight:600;margin:0 0 8px;}
-  .service-card p{font-size:15px;color:var(--ink-muted);margin:0;}
-
-  /* CASOS */
-  .cases-section{background:var(--brand-deep);color:var(--on-brand);}
-  .cases-section .section-head .kicker{color:var(--brand-light);}
-  .cases-section .section-head p{color:var(--on-brand-muted);}
-  .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .case-card{background:var(--white);color:var(--ink);border-radius:var(--r-lg);padding:26px 24px;display:flex;flex-direction:column;gap:12px;min-width:0;}
-  .case-card .who{font-size:12px;text-transform:uppercase;letter-spacing:0.8px;font-weight:600;color:var(--brand);}
-  .case-card h3{font-size:19px;font-weight:600;margin:0;}
-  .case-card p{font-size:15px;color:var(--ink-muted);margin:0;}
-  .case-card .result{background:var(--brand-tint);border-radius:var(--r-md);padding:12px 14px;font-size:14.5px;color:var(--ink);margin-top:auto;}
-  .case-card .result strong{color:var(--brand-deep);}
-  .case-card .case-link{color:var(--brand);font-weight:600;font-size:14.5px;}
-  .faq details p a{color:var(--brand);font-weight:600;}
-  .cases-note{margin:28px auto 0;max-width:680px;text-align:center;font-size:14px;color:var(--on-brand-muted);}
-
-  /* CÓMO TRABAJAMOS */
-  .how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
-  .how-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:26px 24px;}
-  .how-card .n{
-    width:40px;height:40px;border-radius:50%;background:var(--brand);color:var(--on-brand);
-    display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;margin-bottom:14px;
-  }
-  .how-card h3{font-size:18px;font-weight:600;margin:0 0 8px;}
-  .how-card p{font-size:15px;color:var(--ink-muted);margin:0;}
-  .network{
-    margin-top:28px;background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--r-lg);
-    padding:20px 24px;font-size:15px;
-  }
-  .network strong{color:var(--brand-deep);}
-
-  /* ASISTENTE AL */
-  .assistant-section{background:var(--surface-alt);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
-  .assistant{
-    max-width:880px;margin:0 auto;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);
-    padding:32px;display:grid;grid-template-columns:120px 1fr;gap:28px;align-items:start;
-  }
-  .agent-avatar{width:120px;height:120px;}
-  .assistant h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px;font-weight:600;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-  .badge-ai{
-    font-family:var(--font-sans);font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-tint);
-    border:1px solid #FCD34D;border-radius:999px;padding:4px 12px;text-transform:uppercase;letter-spacing:0.6px;white-space:nowrap;
-  }
-  .assistant p{color:var(--ink-muted);font-size:16px;margin:0 0 16px;}
-  .assistant ul{margin:0 0 18px;padding-left:20px;color:var(--ink);font-size:15.5px;}
-  .assistant li{margin-bottom:6px;}
-  .assistant .supervised{
-    background:var(--brand-tint);border-radius:var(--r-md);padding:12px 16px;font-size:15px;color:var(--ink);margin:0;
-  }
-  .assistant .supervised strong{color:var(--brand-deep);}
-
-  /* PREGUNTAS */
-  .faq{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
-  .faq details{background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:0 22px;}
-  .faq summary{
-    cursor:pointer;list-style:none;padding:18px 28px 18px 0;position:relative;
-    font-family:var(--font-display);font-size:17.5px;font-weight:600;
-  }
-  .faq summary::-webkit-details-marker{display:none;}
-  .faq summary::after{content:"+";position:absolute;right:0;top:15px;font-size:22px;color:var(--brand);font-weight:500;}
-  .faq details[open] summary::after{content:"−";}
-  .faq details p{margin:0 0 18px;color:var(--ink-muted);font-size:15.5px;}
-
-  /* CTA FINAL */
-  .cta{background:var(--brand-deep);color:var(--on-brand);border-radius:var(--r-lg);padding:52px 44px;text-align:center;}
-  .cta h2{font-size:clamp(24px,3vw,32px);margin:0 0 12px;font-weight:600;}
-  .cta p{font-size:16px;color:var(--on-brand-muted);margin:0 auto 26px;max-width:540px;}
-  .cta .hero-actions{justify-content:center;}
-
-  @media (max-width:860px){
-    .hero .wrap{grid-template-columns:1fr;}
-    .service-grid,.case-grid,.how-grid{grid-template-columns:1fr;}
-  }
-  @media (max-width:600px){
-    .hero{padding:56px 0 52px;}
-    section{padding:56px 0;}
-    .assistant{grid-template-columns:1fr;padding:24px 20px;gap:16px;}
-    .agent-avatar{width:84px;height:84px;}
-    .cta{padding:40px 22px;}
-    .faq details{padding:0 16px;}
-  }
-</style>
+<link rel="stylesheet" href="/css/cauce.css?v=20261227">
+<link rel="stylesheet" href="/css/service.css?v=20261227">
+<script defer src="/js/cauce-site.js?v=20261227"></script>
 </head>
 <body>
 
@@ -219,12 +99,20 @@
       <span class="wordmark">cauce <b>IA</b></span>
     </a>
     <nav class="links">
+      <div class="nav-drop">
+        <button type="button" aria-haspopup="true" data-i18n="nav.services">Servicios</button>
+        <div class="nav-drop-menu"><div class="inner">
+          <a href="/" data-i18n="nav.s.home">Consultoría de procesos e IA</a>
+          <a href="/agentes-ia" data-i18n="nav.s.agents">Agentes de IA</a>
+          <a href="/business-central" aria-current="page">Business Central</a>
+          <a href="/gestion-documental-iso" data-i18n="nav.s.iso">Gestión documental ISO</a>
+        </div></div>
+      </div>
       <a href="#que-hacemos" data-i18n="nav.what">Qué hacemos</a>
       <a href="#casos" data-i18n="nav.cases">Casos</a>
       <a href="#asistente-al" data-i18n="nav.assistant">Asistente AL</a>
       <a href="#preguntas" data-i18n="nav.faq">Preguntas</a>
       <a href="/blog">Blog</a>
-      <a href="/" data-i18n="nav.home">Consultoría IA</a>
     </nav>
     <div class="nav-right">
       <div class="pill-lang is-es" id="lang-pill" role="button" tabindex="0" aria-label="Switch to English">
@@ -417,6 +305,20 @@
   </div>
 </section>
 
+<section class="more-section" id="otros-servicios">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="more.kicker">Más servicios</div>
+      <h2 data-i18n="more.h2">También te puede interesar</h2>
+    </div>
+    <div class="more-services">
+      <a href="/agentes-ia" data-i18n="more.agents"><strong>Agentes de IA</strong><span>Correo, agenda, pedidos al ERP y documentación, con validación humana.</span><span class="go">Ver servicio →</span></a>
+      <a href="/gestion-documental-iso" data-i18n="more.iso"><strong>Gestión documental ISO</strong><span>Versiones, impacto de cada cambio y un asistente sobre tus procedimientos.</span><span class="go">Ver servicio →</span></a>
+      <a href="/blog/automatizar-pedidos-email-business-central" data-i18n="more.blog"><strong>Del blog</strong><span>Cómo automatizar la entrada de pedidos por email en Business Central.</span><span class="go">Leer artículo →</span></a>
+    </div>
+  </div>
+</section>
+
 <section id="contacto">
   <div class="wrap">
     <div class="cta on-dark">
@@ -425,6 +327,12 @@
       <div class="hero-actions">
         <a class="btn btn-accent" href="mailto:ramiro.santamaria.alvarez@gmail.com?subject=Diagnóstico%20gratuito%20·%20Business%20Central" data-i18n="cta.btn">Pedir diagnóstico gratuito</a>
         <a class="btn btn-ghost" href="/" data-i18n="cta.btn2">Ver consultoría de IA y procesos</a>
+      </div>
+      <div class="contact-alt">
+        <a href="https://wa.me/34616619907?text=Hola%2C%20vengo%20de%20cauce-ia.es%20y%20me%20gustar%C3%ADa%20saber%20m%C3%A1s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.67A9.37 9.37 0 0 0 4 16.84L2.67 21.33l4.6-1.3a9.37 9.37 0 1 0 4.77-17.36zm5.47 13.2c-.23.65-1.36 1.25-1.87 1.29-.48.05-1.07.2-3.62-.8-3.06-1.2-5-4.32-5.15-4.52-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.27-.3.6-.38.8-.38h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.13.64-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.4z"/></svg><span data-i18n="contacto.wa">Escríbenos por WhatsApp</span></a>
+        <a href="mailto:ramiro.santamaria.alvarez@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>ramiro.santamaria.alvarez@gmail.com</a>
+        <!-- Reserva de 30 min: se activa cuando haya agenda (quitar «hidden» y poner el enlace de reserva). -->
+        <a href="#" hidden data-booking><span data-i18n="contacto.book">Reservar 30 min</span></a>
       </div>
     </div>
   </div>
@@ -442,7 +350,9 @@
     <div data-i18n="footer.tagline">Procesos que fluyen. IA con criterio.</div>
     <div class="footer-links">
       <a href="/" data-i18n="footer.home">Inicio</a>
+      <a href="/agentes-ia" data-i18n="nav.s.agents">Agentes de IA</a>
       <a href="/business-central">Business Central</a>
+      <a href="/gestion-documental-iso" data-i18n="nav.s.iso">Gestión documental ISO</a>
       <a href="/blog">Blog</a>
       <a href="/equipo" data-i18n="footer.team">Equipo</a>
       <a href="mailto:ramiro.santamaria.alvarez@gmail.com">ramiro.santamaria.alvarez@gmail.com</a>
@@ -467,7 +377,17 @@
     "nav.cases": "Cases",
     "nav.assistant": "AL Assistant",
     "nav.faq": "FAQ",
-    "nav.home": "AI consulting",
+    "nav.services": "Services",
+    "nav.s.home": "Process and AI consulting",
+    "nav.s.agents": "AI agents",
+    "nav.s.iso": "ISO document management",
+    "more.kicker": "More services",
+    "more.h2": "You may also be interested in",
+    "more.agents": "<strong>AI agents</strong><span>Email, calendar, orders into the ERP and documentation, with human validation.</span><span class=\"go\">See service (in Spanish) →</span>",
+    "more.iso": "<strong>ISO document management</strong><span>Versions, the impact of every change and an assistant over your procedures.</span><span class=\"go\">See service (in Spanish) →</span>",
+    "more.blog": "<strong>From the blog</strong><span>How to automate email order entry in Business Central.</span><span class=\"go\">Read the article (in Spanish) →</span>",
+    "contacto.wa": "Message us on WhatsApp",
+    "contacto.book": "Book 30 minutes",
     "nav.team": "Team",
     "hero.eyebrow": "Microsoft Dynamics 365 Business Central",
     "hero.h1": "AL development and AI agents for <span class=\"accent\">Microsoft Dynamics 365 Business Central</span>",

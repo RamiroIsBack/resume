@@ -4,6 +4,7 @@
 #   cauce-ia.es/equipo        -> index.html (app React del CV)
 #   cauce-ia.es/equipo/caye   -> equipo-caye.html (misma app, página de Caye)
 #   cauce-ia.es/business-central -> business-central.html (servicio Business Central)
+#   cauce-ia.es/agentes-ia, /gestion-documental-iso -> páginas de servicio
 #   cauce-ia.es/blog, /blog/<slug> -> blog.html, blog-<slug>.html (generados con scripts/build-blog.mjs)
 #   cauce-ia.es/aviso-legal, /privacidad -> páginas legales
 #   cauce-ia.com y ramirosantamaria.com -> 301 a cauce-ia.es (ver abajo)
@@ -60,8 +61,8 @@ RewriteRule ^$ digitalizacion.html [L]
 RewriteRule ^equipo/?$ index.html [L]
 RewriteRule ^equipo/caye/?$ equipo-caye.html [L]
 
-# Página de servicio de Business Central
-RewriteRule ^business-central/?$ business-central.html [L]
+# Páginas de servicio
+RewriteRule ^(business-central|agentes-ia|gestion-documental-iso)/?$ $1.html [L]
 
 # Blog. Los artículos son ficheros sueltos (blog-<slug>.html) y no hay carpeta blog/, para que /blog no
 # choque con un directorio y acabe redirigido a /blog/.

@@ -4,6 +4,9 @@
 // (slug, title, meta_title, meta_description, fecha, autor, categoria) and writes, at the repo root:
 //   blog-<slug>.html  -> served at /blog/<slug> (see public/.htaccess)
 //   blog.html         -> served at /blog (list of articles, newest first)
+//   digitalizacion.html (home): the "From the blog" strip between the blog:latest markers
+// Only drafts with "estado: publicado" in their front matter are published; anything else in the folder
+// (drafts pending review, notes such as TEMAS.md) is skipped with a message.
 // The generated HTML is committed; the drafts folder is not.
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
@@ -139,7 +142,8 @@ ${JSON.stringify(jsonld, null, 2)}
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/cauce.css?v=20261222">
+<link rel="stylesheet" href="/css/cauce.css?v=20261227">
+<script defer src="/js/cauce-site.js?v=20261227"></script>
 ${STYLE}
 </head>
 <body>
@@ -151,8 +155,15 @@ ${STYLE}
       <span class="wordmark">cauce <b>IA</b></span>
     </a>
     <nav class="links">
-      <a href="/">Consultoría IA</a>
-      <a href="/business-central">Business Central</a>
+      <div class="nav-drop">
+        <button type="button" aria-haspopup="true">Servicios</button>
+        <div class="nav-drop-menu"><div class="inner">
+          <a href="/">Consultoría de procesos e IA</a>
+          <a href="/agentes-ia">Agentes de IA</a>
+          <a href="/business-central">Business Central</a>
+          <a href="/gestion-documental-iso">Gestión documental ISO</a>
+        </div></div>
+      </div>
       <a href="/blog">Blog</a>
       <a href="/#contacto">Contacto</a>
     </nav>
@@ -177,7 +188,9 @@ ${main}
     <div>Procesos que fluyen. IA con criterio.</div>
     <div class="footer-links">
       <a href="/">Inicio</a>
+      <a href="/agentes-ia">Agentes de IA</a>
       <a href="/business-central">Business Central</a>
+      <a href="/gestion-documental-iso">Gestión documental ISO</a>
       <a href="/blog">Blog</a>
       <a href="/equipo">Equipo</a>
       <a href="mailto:ramiro.santamaria.alvarez@gmail.com">ramiro.santamaria.alvarez@gmail.com</a>
@@ -207,12 +220,15 @@ const RELATED = {
 };
 
 const posts = readdirSync(DRAFTS).filter(f => f.endsWith(".md")).map(f => {
-  const { meta, body } = parseFrontMatter(readFileSync(join(DRAFTS, f), "utf8"));
+  const src = readFileSync(join(DRAFTS, f), "utf8");
+  if (!/^---\r?\n/.test(src)) { console.log("skip", f, "(no front matter)"); return null; }
+  const { meta, body } = parseFrontMatter(src);
+  if (meta.estado !== "publicado") { console.log("skip", f, "(estado: " + (meta.estado || "sin estado") + ")"); return null; }
   for (const k of ["slug", "title", "meta_title", "meta_description", "fecha", "autor"]) {
     if (!meta[k]) throw new Error(`${f}: missing ${k}`);
   }
   return { ...meta, ...markdown(body) };
-}).sort((a, b) => b.fecha.localeCompare(a.fecha));
+}).filter(Boolean).sort((a, b) => b.fecha.localeCompare(a.fecha));
 
 for (const p of posts) {
   const url = `${SITE}/blog/${p.slug}`;
@@ -320,3 +336,38 @@ ${posts.map(p => `  <item>
 `;
 writeFileSync(join(ROOT, "public", "blog-feed.xml"), rss);
 console.log("wrote public/blog-feed.xml -> /blog/feed.xml");
+
+// "From the blog" strip on the home page (digitalizacion.html), between the blog:latest markers, so new
+// articles are linked from the home page and crawlers find them without the sitemap.
+const HOME = join(ROOT, "digitalizacion.html");
+const START = "<!-- blog:latest:start -->";
+const END = "<!-- blog:latest:end -->";
+const homeRaw = readFileSync(HOME, "utf8");
+const crlf = homeRaw.includes("\r\n");
+const home = homeRaw.replace(/\r\n/g, "\n");
+const from = home.indexOf(START);
+const to = home.indexOf(END);
+if (from === -1 || to < from) throw new Error("digitalizacion.html: blog:latest markers not found");
+const latest = posts.slice(0, 3);
+const strip = `${START}
+<section class="blog-section" id="blog">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="blog.kicker">Del blog</div>
+      <h2 data-i18n="blog.h2">Casos y guías prácticas</h2>
+    </div>
+    <div class="blog-grid">
+${latest.map(p => `      <a class="blog-card" href="/blog/${p.slug}">
+        <div class="meta"><time datetime="${p.fecha}">${fmtDate(p.fecha)}</time>${p.categoria ? ` · ${esc(p.categoria)}` : ""}</div>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.meta_description)}</p>
+        <span class="go">Leer artículo →</span>
+      </a>`).join("\n")}
+    </div>
+    <p class="blog-more"><a href="/blog" data-i18n="blog.more">Ver todos los artículos →</a></p>
+  </div>
+</section>
+${END}`;
+const updated = home.slice(0, from) + strip + home.slice(to + END.length);
+writeFileSync(HOME, crlf ? updated.replace(/\n/g, "\r\n") : updated);
+console.log("updated digitalizacion.html: latest", latest.length, "post(s)");

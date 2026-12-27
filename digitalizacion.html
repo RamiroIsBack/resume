@@ -80,7 +80,8 @@
 <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/cauce.css?v=20261222">
+<link rel="stylesheet" href="/css/cauce.css?v=20261227">
+<script defer src="/js/cauce-site.js?v=20261227"></script>
 <style>
   /* HERO */
   .hero{background:var(--brand-deep);color:var(--on-brand);padding:84px 0 76px;}
@@ -257,6 +258,18 @@
   .agents-bc{margin-top:20px;text-align:center;font-size:15px;color:var(--on-brand-muted);}
   .agents-bc a{color:var(--brand-light);font-weight:600;}
 
+  /* DEL BLOG */
+  .blog-section{padding-top:0;}
+  .blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;}
+  .blog-card{display:block;background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;text-decoration:none;color:var(--ink);transition:border-color .15s;}
+  .blog-card:hover{border-color:var(--brand);}
+  .blog-card .meta{font-size:13px;color:var(--ink-muted);margin-bottom:6px;}
+  .blog-card h3{font-size:19px;line-height:1.3;margin:0 0 8px;font-weight:600;}
+  .blog-card p{margin:0 0 10px;color:var(--ink-muted);font-size:15px;}
+  .blog-card .go{color:var(--brand);font-weight:600;font-size:14.5px;}
+  .blog-more{text-align:center;margin-top:22px;font-size:15px;}
+  .blog-more a{color:var(--brand);font-weight:600;}
+
   /* CTA FINAL */
   .cta{
     background:var(--brand-deep);color:var(--on-brand);border-radius:var(--r-lg);
@@ -296,10 +309,15 @@
       <span class="wordmark">cauce <b>IA</b></span>
     </a>
     <nav class="links">
-      <a href="#servicio" data-i18n="nav.service">Servicio</a>
+      <div class="nav-drop">
+        <button type="button" aria-haspopup="true" data-i18n="nav.services">Servicios</button>
+        <div class="nav-drop-menu"><div class="inner">
+          <a href="/agentes-ia" data-i18n="nav.s.agents">Agentes de IA</a>
+          <a href="/business-central">Business Central</a>
+          <a href="/gestion-documental-iso" data-i18n="nav.s.iso">Gestión documental ISO</a>
+        </div></div>
+      </div>
       <a href="#fases" data-i18n="nav.phases">Fases</a>
-      <a href="#agentes" data-i18n="nav.agents">Agentes IA</a>
-      <a href="/business-central">Business Central</a>
       <a href="#precios" data-i18n="nav.pricing">Tarifas</a>
       <a href="/blog">Blog</a>
       <a href="#contacto" data-i18n="nav.contact">Contacto</a>
@@ -464,6 +482,7 @@
         <div><span class="lbl" data-i18n="lbl.problem">El problema</span><p data-i18n="ag2.problem">Procedimientos repartidos en carpetas, versiones que se pisan y auditorías en las que hay que buscar a mano qué documento está vigente.</p></div>
         <div><span class="lbl" data-i18n="lbl.what">Qué hace</span><p data-i18n="ag2.what">Repositorio con versiones y obsoletos automáticos, buscador, jerarquía de procedimientos, <strong>análisis de impacto de cada cambio</strong> en todos los documentos relacionados, auditoría por tipo de documento, tareas y un asistente que responde citando el documento y la versión vigente.</p></div>
         <div class="result"><span class="lbl" data-i18n="lbl.result">Resultado real</span><span data-i18n="ag2.result">En producción en un laboratorio de I+D, con <strong>0 € de coste fijo</strong> y ~0,002 € por pregunta al asistente.</span></div>
+        <a class="btn btn-outline" href="/gestion-documental-iso" data-i18n="ag2.link" style="align-self:flex-start;padding:9px 16px;font-size:14px;">Más sobre gestión documental ISO →</a>
         <div class="chips"><span class="chip">Azure Static Web Apps</span><span class="chip">Azure SQL</span><span class="chip">Azure OpenAI</span><span class="chip">Copilot Studio</span><span class="chip">Teams / Planner</span></div>
       </div>
       <div class="agent-card">
@@ -490,7 +509,7 @@
       <p data-i18n="agentes.cta.p">Cada agente empieza con el <strong>diagnóstico gratuito</strong>; después, piloto a 40 €/h con presupuesto cerrado por fases.</p>
       <a class="btn btn-light" href="mailto:ramiro.santamaria.alvarez@gmail.com?subject=Piloto%20de%20agente%20de%20IA%20·%20Cauce%20IA" data-i18n="agentes.cta.btn">Quiero un piloto</a>
     </div>
-    <p class="agents-bc" data-i18n="agentes.bc">¿Trabajas con Microsoft Dynamics 365 Business Central? Mira el <a href="/business-central">desarrollo AL y los agentes de IA para Business Central</a>.</p>
+    <p class="agents-bc" data-i18n="agentes.bc">Más detalle en <a href="/agentes-ia">agentes de IA para empresas</a>, <a href="/business-central">Business Central</a> y <a href="/gestion-documental-iso">gestión documental ISO</a>.</p>
   </div>
 </section>
 
@@ -567,12 +586,38 @@
   </div>
 </section>
 
+<!-- blog:latest:start -->
+<section class="blog-section" id="blog">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker" data-i18n="blog.kicker">Del blog</div>
+      <h2 data-i18n="blog.h2">Casos y guías prácticas</h2>
+    </div>
+    <div class="blog-grid">
+      <a class="blog-card" href="/blog/automatizar-pedidos-email-business-central">
+        <div class="meta"><time datetime="2026-12-22">22 de diciembre de 2026</time> · Business Central</div>
+        <h3>Cómo automatizar la entrada de pedidos por email en Business Central</h3>
+        <p>Cómo pasar los pedidos que llegan por correo a Business Central sin teclearlos: agente de pedidos de Copilot, middleware propio y un caso real con el 97 % de líneas automáticas.</p>
+        <span class="go">Leer artículo →</span>
+      </a>
+    </div>
+    <p class="blog-more"><a href="/blog" data-i18n="blog.more">Ver todos los artículos →</a></p>
+  </div>
+</section>
+<!-- blog:latest:end -->
+
 <section id="contacto">
   <div class="wrap">
     <div class="cta on-dark">
       <h2 data-i18n="contacto.h2">¿Empezamos por el diagnóstico? Es gratis.</h2>
       <p data-i18n="contacto.p">Es el compromiso más pequeño y el que más claridad da: en unas horas sabrás exactamente qué digitalizar primero y por qué.</p>
       <a class="btn btn-accent" href="mailto:ramiro.santamaria.alvarez@gmail.com?subject=Diagnóstico%20gratuito%20·%20Cauce%20IA" data-i18n="contacto.btn">Pedir diagnóstico gratuito</a>
+      <div class="contact-alt">
+        <a href="https://wa.me/34616619907?text=Hola%2C%20vengo%20de%20cauce-ia.es%20y%20me%20gustar%C3%ADa%20saber%20m%C3%A1s" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2.67A9.37 9.37 0 0 0 4 16.84L2.67 21.33l4.6-1.3a9.37 9.37 0 1 0 4.77-17.36zm5.47 13.2c-.23.65-1.36 1.25-1.87 1.29-.48.05-1.07.2-3.62-.8-3.06-1.2-5-4.32-5.15-4.52-.15-.2-1.23-1.64-1.23-3.13s.78-2.22 1.06-2.52c.27-.3.6-.38.8-.38h.57c.18 0 .43-.07.67.51.25.6.85 2.07.92 2.22.08.15.13.32.03.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.66 2.06 1.14 1.02 2.1 1.33 2.4 1.48.3.15.47.13.64-.07.17-.2.74-.87.94-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.08.12.08.72-.17 1.4z"/></svg><span data-i18n="contacto.wa">Escríbenos por WhatsApp</span></a>
+        <a href="mailto:ramiro.santamaria.alvarez@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>ramiro.santamaria.alvarez@gmail.com</a>
+        <!-- Reserva de 30 min: se activa cuando haya agenda (quitar «hidden» y poner el enlace de reserva). -->
+        <a href="#" hidden data-booking><span data-i18n="contacto.book">Reservar 30 min</span></a>
+      </div>
     </div>
   </div>
 </section>
@@ -587,7 +632,9 @@
     </div>
     <div data-i18n="footer.tagline">Procesos que fluyen. IA con criterio.</div>
     <div class="footer-links">
+      <a href="/agentes-ia" data-i18n="nav.s.agents">Agentes de IA</a>
       <a href="/business-central">Business Central</a>
+      <a href="/gestion-documental-iso" data-i18n="nav.s.iso">Gestión documental ISO</a>
       <a href="/blog">Blog</a>
       <a href="/equipo" data-i18n="footer.team">Equipo</a>
       <a href="mailto:ramiro.santamaria.alvarez@gmail.com">ramiro.santamaria.alvarez@gmail.com</a>
@@ -605,9 +652,10 @@
     es: {
       "page.title": "Consultoría de IA y automatización de procesos para empresas | Cauce IA",
       "page.description": "Consultoría de IA y automatización de procesos para pymes en España: agentes de IA, desarrollo en Business Central y diagnóstico gratis. Desde 40 €/hora.",
-      "nav.service": "Servicio",
+      "nav.services": "Servicios",
+      "nav.s.agents": "Agentes de IA",
+      "nav.s.iso": "Gestión documental ISO",
       "nav.phases": "Fases",
-      "nav.agents": "Agentes IA",
       "nav.pricing": "Tarifas",
       "nav.contact": "Contacto",
       "nav.team": "Equipo",
@@ -690,7 +738,8 @@
       "ag5.what": "Alta guiada de equipos nuevos y agentes que publican en Teams el estado de seguridad, parches y tickets.",
       "agentes.cta.p": "Cada agente empieza con el <strong>diagnóstico gratuito</strong>; después, piloto a 40 €/h con presupuesto cerrado por fases.",
       "agentes.cta.btn": "Quiero un piloto",
-      "agentes.bc": "¿Trabajas con Microsoft Dynamics 365 Business Central? Mira el <a href=\"/business-central\">desarrollo AL y los agentes de IA para Business Central</a>.",
+      "agentes.bc": "Más detalle en <a href=\"/agentes-ia\">agentes de IA para empresas</a>, <a href=\"/business-central\">Business Central</a> y <a href=\"/gestion-documental-iso\">gestión documental ISO</a>.",
+      "ag2.link": "Más sobre gestión documental ISO →",
       "ag1.bc": "Más sobre Business Central →",
       "precios.kicker": "Inversión",
       "precios.h2": "Tarifas claras, sin sorpresas",
@@ -716,6 +765,11 @@
       "contacto.h2": "¿Empezamos por el diagnóstico? Es gratis.",
       "contacto.p": "Es el compromiso más pequeño y el que más claridad da: en unas horas sabrás exactamente qué digitalizar primero y por qué.",
       "contacto.btn": "Pedir diagnóstico gratuito",
+      "contacto.wa": "Escríbenos por WhatsApp",
+      "contacto.book": "Reservar 30 min",
+      "blog.kicker": "Del blog",
+      "blog.h2": "Casos y guías prácticas",
+      "blog.more": "Ver todos los artículos →",
       "who.kicker": "El equipo",
       "who.h2": "Dos perfiles que se complementan",
       "who.p": "Procesos e IA por un lado, ingeniería de software por otro, y un agente de IA que trabaja bajo nuestra supervisión. En cada proyecto hablas directamente con quien lo construye.",
@@ -739,9 +793,10 @@
     en: {
       "page.title": "AI consulting and process automation for businesses | Cauce IA",
       "page.description": "AI consulting and process automation for SMEs in Spain: AI agents, Business Central development and a free diagnosis. From €40/hour.",
-      "nav.service": "Service",
+      "nav.services": "Services",
+      "nav.s.agents": "AI agents",
+      "nav.s.iso": "ISO document management",
       "nav.phases": "Phases",
-      "nav.agents": "AI agents",
       "nav.pricing": "Pricing",
       "nav.contact": "Contact",
       "nav.team": "Team",
@@ -824,7 +879,8 @@
       "ag5.what": "Guided onboarding of new devices, and agents that post security status, patches, and tickets to Teams.",
       "agentes.cta.p": "Every agent starts with the <strong>free diagnosis</strong>; then a pilot at €40/h with a fixed, phase-by-phase budget.",
       "agentes.cta.btn": "I want a pilot",
-      "agentes.bc": "Do you use Microsoft Dynamics 365 Business Central? See our <a href=\"/business-central\">AL development and AI agents for Business Central</a>.",
+      "agentes.bc": "More detail (in Spanish) on <a href=\"/agentes-ia\">AI agents for businesses</a>, <a href=\"/business-central\">Business Central</a> and <a href=\"/gestion-documental-iso\">ISO document management</a>.",
+      "ag2.link": "More on ISO document management →",
       "ag1.bc": "More on Business Central →",
       "precios.kicker": "Investment",
       "precios.h2": "Clear pricing, no surprises",
@@ -850,6 +906,11 @@
       "contacto.h2": "Shall we start with the diagnosis? It's free.",
       "contacto.p": "It's the smallest commitment and the one that brings the most clarity: in a few hours you'll know exactly what to digitalize first, and why.",
       "contacto.btn": "Request a free diagnosis",
+      "contacto.wa": "Message us on WhatsApp",
+      "contacto.book": "Book 30 minutes",
+      "blog.kicker": "From the blog",
+      "blog.h2": "Cases and practical guides (in Spanish)",
+      "blog.more": "See all articles →",
       "who.kicker": "The team",
       "who.h2": "Two profiles that complement each other",
       "who.p": "Processes and AI on one side, software engineering on the other, and an AI agent that works under our supervision. On every project you talk directly to the people who build it.",
