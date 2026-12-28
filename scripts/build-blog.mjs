@@ -143,7 +143,7 @@ ${JSON.stringify(jsonld, null, 2)}
 <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/cauce.css?v=20261227">
-<script defer src="/js/cauce-site.js?v=20261227"></script>
+<script defer src="/js/cauce-site.js?v=20261228"></script>
 ${STYLE}
 </head>
 <body>

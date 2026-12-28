@@ -3,6 +3,7 @@
 //   UMAMI_ID      Umami Cloud website id (cookieless analytics, no banner needed). While it is the
 //                 placeholder, the analytics script is not loaded at all.
 //   WHATSAPP_URL  quick-contact link used by the floating button (the static pages also link it directly).
+// A page can opt out of the floating button with data-no-whatsapp on <html> (Caye's page).
 (function () {
   var UMAMI_ID = "ebd71624-2100-40d8-89a9-ad75b64da433";
   var WHATSAPP_URL = "https://wa.me/34616619907?text=Hola%2C%20vengo%20de%20cauce-ia.es%20y%20me%20gustar%C3%ADa%20saber%20m%C3%A1s";
@@ -38,6 +39,8 @@
         });
       }).observe(document.body, { childList: true, subtree: true });
     }
+
+    if (document.documentElement.hasAttribute("data-no-whatsapp")) return;
 
     // Floating WhatsApp button, bottom right. On phones the page gets some bottom padding so the
     // button never sits on top of the last lines of the footer.
